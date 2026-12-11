@@ -2,7 +2,7 @@
   "pluginAlias": "LoopSensor",
   "pluginType": "platform",
   "singular": true,
-  "headerDisplay": "**לופים:** מתג שמפעיל חיישן כל X זמן, או פעם אחת אחרי ספירה לאחור.\n\n**שומר חלונות:** חיישן שנדלק כשהמזגן דלוק וחלון כלשהו פתוח במשך X זמן (למשל כדי לכבות את המזגן).",
+  "headerDisplay": "**לופים:** מתג שמפעיל חיישן כל X זמן, או פעם אחת אחרי ספירה לאחור.\n\n**שומר חלונות:** חיישן שנדלק כשהמזגן דלוק וחלון כלשהו פתוח במשך X זמן (למשל כדי לכבות את המזגן).\n\n💬 **Apple Home Israel community on WhatsApp:** [👥 Join the community](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [📢 Follow the channel](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)\n\n💬 **קהילת בית חכם בוואטסאפ:** [👥 הצטרפו לקהילה](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5) · [📢 עקבו אחרי הערוץ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M)",
   "schema": {
     "type": "object",
     "properties": {
