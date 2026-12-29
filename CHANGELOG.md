@@ -1,5 +1,10 @@
 # Changelog · מה חדש
 
+## 1.3.8
+
+- 📢 **A bigger WhatsApp channel banner** – the **Apple Home Israel WhatsApp channel** is now big at the very top of the settings screen and the guide, and every link has its network's own logo: WhatsApp, Facebook, Telegram, Instagram and TikTok. Nothing changes in how the plugin works.
+- 📢 **באנר גדול לערוץ הוואטסאפ** – **ערוץ הוואטסאפ של בית חכם – Apple Home Israel** מופיע עכשיו בגדול בראש מסך ההגדרות והמדריך, וליד כל קישור יש את הסמל של הרשת: וואטסאפ, פייסבוק, טלגרם, אינסטגרם וטיקטוק. בפעולת הפלאגין לא השתנה כלום.
+
 ## 1.3.7
 
 - 🎨 **A nicer community banner in the settings screen** – the links at the top of the settings are now colorful buttons instead of plain text, led by a big **Follow the WhatsApp channel** button, with the WhatsApp community, Facebook group and page, and Telegram below it. Nothing changes in how the plugin works.
