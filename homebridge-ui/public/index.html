@@ -26,7 +26,7 @@
   #ls-app .ls-card.is-off .ls-name, #ls-app .ls-card.is-off .ls-icon { opacity: .45; }
   #ls-app .ls-chev { flex: none; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
     color: var(--ls-sub); font-size: 18px; transition: transform .2s; }
-  #ls-app .ls-card.open .ls-chev { transform: rotate(180deg); }
+  #ls-app .ls-card.open > .ls-head .ls-chev { transform: rotate(180deg); }
   #ls-app .ls-body { display: none; border-top: .5px solid var(--ls-line); }
   #ls-app .ls-card.open .ls-body { display: block; }
 
@@ -67,6 +67,9 @@
   #ls-app .ls-x { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--ls-red); color: #fff;
     font-size: 16px; line-height: 24px; padding: 0; cursor: pointer; }
   #ls-app .ls-warn { color: var(--ls-red); font-size: 13px; padding: 0 16px 10px; }
+  #ls-app .ls-chip { flex: 1 1 0; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ls-blue); background: rgba(10,132,255,.14);
+    border: 0; border-radius: 10px; padding: 9px 10px; cursor: pointer; }
+  #ls-app .ls-chip:disabled { opacity: .45; cursor: default; }
   #ls-app .ls-pill { font-size: 12px; font-weight: 600; color: var(--ls-sub); }
 </style>
 <!-- community-links:start -->
@@ -91,9 +94,9 @@
 <!-- community-links:end -->
 <!-- whats-new:start -->
 <details class="oa-whats-new" open style="border:1px solid rgba(128,128,128,.35);border-left:4px solid #25d366;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.45">
-  <summary style="cursor:pointer;font-weight:700;font-size:15px">📰 What's new in v1.4.0 · <bdi dir="rtl">מה חדש בגרסה 1.4.0</bdi></summary>
-  <ul dir="ltr" style="margin:8px 0 0;padding-left:20px;padding-right:0;text-align:left"><li style="margin:3px 0">⚙️ <b>A new settings screen, like iPhone Settings</b> – every loop and guard is a card with an <b>on/off toggle</b> and a <b>▾</b> arrow that opens its settings. Mode, start and units are segmented buttons, and the extra options sit under "More options". A loop that is turned off stays in HomeKit and keeps your automations, but does nothing until you turn it back on. Everything you had keeps working as before.</li><li style="margin:3px 0">🌐 <b>The settings screen in 14 languages</b> – choose at the top: English (default), Hebrew, Arabic, French, German, Spanish, Portuguese, Russian, Ukrainian, Greek, Georgian, Hindi, Chinese or Japanese. Only the settings screen changes.</li></ul>
-  <ul dir="rtl" style="margin:8px 0 0;padding-right:20px;padding-left:0;text-align:right"><li style="margin:3px 0">⚙️ <b>מסך הגדרות חדש, כמו ההגדרות באייפון</b> – כל לופ ושומר הוא כרטיס עם <b>מתג הפעלה/כיבוי</b> וחץ <b>▾</b> שפותח את ההגדרות שלו. המצב, ההתחלה והיחידות הם כפתורי בחירה, והאפשרויות הנוספות נמצאות תחת "אפשרויות נוספות". לופ כבוי נשאר ב‑HomeKit והאוטומציות שלו נשמרות, אבל הוא לא עושה כלום עד שמדליקים אותו שוב. כל מה שהיה לך ממשיך לעבוד כמו קודם.</li><li style="margin:3px 0">🌐 <b>מסך ההגדרות ב‑14 שפות</b> – בוחרים למעלה: אנגלית (ברירת המחדל), עברית, ערבית, צרפתית, גרמנית, ספרדית, פורטוגזית, רוסית, אוקראינית, יוונית, גאורגית, הינדית, סינית או יפנית. רק מסך ההגדרות משתנה.</li></ul>
+  <summary style="cursor:pointer;font-weight:700;font-size:15px">📰 What's new in v1.5.0 · <bdi dir="rtl">מה חדש בגרסה 1.5.0</bdi></summary>
+  <ul dir="ltr" style="margin:8px 0 0;padding-left:20px;padding-right:0;text-align:left"><li style="margin:3px 0">▶︎ <b>Test now</b> – every loop and guard (and dummy sensors and buttons) has a <b>Test now</b> button in the settings screen. It triggers the sensor once right away, so you can check your Home automation without waiting. The switch and the countdown are not touched.</li><li style="margin:3px 0">⧉ <b>Duplicate</b> – one tap makes a copy of a loop, guard or dummy accessory with the same settings. Just give it a new name.</li><li style="margin:3px 0">🧩 <b>Dummy accessories</b> – a new category for any kind of Apple Home accessory without a real device: switch, outlet, light bulb, fan, lock, garage door, blinds, door, window, faucet / sprinkler, security system, button, air conditioner, thermostat, air purifier, humidifier, and contact, motion, occupancy, leak, smoke, CO, CO₂, temperature, humidity, light and air quality sensors. What you set in the Home app shows right away and is remembered. Sensors come with a switch that triggers them. The category is empty until you add something, and nothing you already have changes.</li></ul>
+  <ul dir="rtl" style="margin:8px 0 0;padding-right:20px;padding-left:0;text-align:right"><li style="margin:3px 0">▶︎ <b>בדיקה עכשיו</b> – לכל לופ ושומר (ולחיישני וכפתורי דמה) יש במסך ההגדרות כפתור <b>בדיקה עכשיו</b>. הוא מפעיל את החיישן פעם אחת מיד, כדי לבדוק את האוטומציה בבית בלי לחכות. המתג והספירה לא משתנים.</li><li style="margin:3px 0">⧉ <b>שכפול</b> – לחיצה אחת יוצרת עותק של לופ, שומר או אביזר דמה עם אותן הגדרות. רק נותנים לו שם חדש.</li><li style="margin:3px 0">🧩 <b>אביזרי דמה</b> – קטגוריה חדשה לכל סוג של אביזר ב‑Apple Home בלי מכשיר אמיתי: מתג, שקע, נורה, מאוורר, מנעול, דלת חניה, תריס, דלת, חלון, ברז / ממטרה, מערכת אזעקה, כפתור, מזגן, תרמוסטט, מטהר אוויר, מכשיר אדים, וחיישני מגע, תנועה, נוכחות, נזילה, עשן, CO, CO₂, טמפרטורה, לחות, אור ואיכות אוויר. מה שמגדירים באפליקציית הבית מוצג מיד ונשמר. לחיישנים יש מתג שמפעיל אותם. הקטגוריה ריקה עד שמוסיפים משהו, ושום דבר קיים לא משתנה.</li></ul>
 </details>
 <!-- whats-new:end -->
 <div id="ls-app"></div>
@@ -447,9 +450,210 @@
     },
   };
 
+  // v1.5.0: test button, duplicate, dummy accessories
+  const T2 = {
+    en: {
+      dummies: 'Dummy accessories', dummiesFoot: 'Any kind of Apple Home accessory, without a real device – for automations, scenes and tests. What you set in the Home app shows right away and is remembered.',
+      addDummy: 'Add accessory', noDummies: 'No dummy accessories yet', type: 'Type', gControls: 'Controls', gClimate: 'Climate', gSensors: 'Sensors',
+      fan: 'Fan', lock: 'Lock', garage: 'Garage door', blinds: 'Blinds', door: 'Door', window: 'Window', thermostat: 'Thermostat', ac: 'Air conditioner',
+      purifier: 'Air purifier', humidifier: 'Humidifier', valve: 'Faucet / sprinkler', security: 'Security system', button: 'Button',
+      contact: 'Contact sensor', motion: 'Motion sensor', occupancy: 'Occupancy sensor', leak: 'Leak sensor', smoke: 'Smoke sensor',
+      co: 'Carbon monoxide sensor', co2: 'Carbon dioxide sensor', temperature: 'Temperature sensor', humidity: 'Humidity sensor', light: 'Light sensor', airQuality: 'Air quality sensor',
+      controlSwitch: 'Switch that triggers it', controlSwitchHelp: 'Adds a switch: on = the sensor is triggered. Use it in automations.',
+      autoOffSec: 'Turns off by itself after', value: 'Value', curTemp: 'Current temperature', curHum: 'Current humidity',
+      aq1: 'Excellent', aq2: 'Good', aq3: 'Fair', aq4: 'Inferior', aq5: 'Poor',
+      valveType: 'Kind', vGeneric: 'Valve', vIrrigation: 'Sprinkler', vShower: 'Shower', vFaucet: 'Faucet',
+      test: 'Test now', testing: 'Testing…', testOk: 'Sent – check the Home app', testNo: 'Not running yet – press Save, restart Homebridge, then try again',
+      duplicate: 'Duplicate',
+    },
+    he: {
+      dummies: 'אביזרי דמה', dummiesFoot: 'כל סוג של אביזר ב‑Apple Home, בלי מכשיר אמיתי – לאוטומציות, תרחישים ובדיקות. מה שמגדירים באפליקציית הבית מוצג מיד ונשמר.',
+      addDummy: 'הוספת אביזר', noDummies: 'אין עדיין אביזרי דמה', type: 'סוג', gControls: 'שליטה', gClimate: 'אקלים', gSensors: 'חיישנים',
+      fan: 'מאוורר', lock: 'מנעול', garage: 'דלת חניה', blinds: 'תריס', door: 'דלת', window: 'חלון', thermostat: 'תרמוסטט', ac: 'מזגן',
+      purifier: 'מטהר אוויר', humidifier: 'מכשיר אדים', valve: 'ברז / ממטרה', security: 'מערכת אזעקה', button: 'כפתור',
+      contact: 'חיישן מגע', motion: 'חיישן תנועה', occupancy: 'חיישן נוכחות', leak: 'חיישן נזילה', smoke: 'חיישן עשן',
+      co: 'חיישן פחמן חד־חמצני', co2: 'חיישן פחמן דו־חמצני', temperature: 'חיישן טמפרטורה', humidity: 'חיישן לחות', light: 'חיישן אור', airQuality: 'חיישן איכות אוויר',
+      controlSwitch: 'מתג שמפעיל אותו', controlSwitchHelp: 'מוסיף מתג: דלוק = החיישן מופעל. משתמשים בו באוטומציות.',
+      autoOffSec: 'נכבה לבד אחרי', value: 'ערך', curTemp: 'טמפרטורה נוכחית', curHum: 'לחות נוכחית',
+      aq1: 'מצוינת', aq2: 'טובה', aq3: 'סבירה', aq4: 'ירודה', aq5: 'גרועה',
+      valveType: 'סוג', vGeneric: 'ברז כללי', vIrrigation: 'ממטרה', vShower: 'מקלחת', vFaucet: 'ברז',
+      test: 'בדיקה עכשיו', testing: 'בודק…', testOk: 'נשלח – תבדוק באפליקציית הבית', testNo: 'עדיין לא פועל – לחץ Save, הפעל מחדש את Homebridge ונסה שוב',
+      duplicate: 'שכפול',
+    },
+    ar: {
+      dummies: 'ملحقات وهمية', dummiesFoot: 'أي نوع من ملحقات Apple Home بدون جهاز حقيقي – للأتمتة والمشاهد والاختبار. ما تضبطه في تطبيق المنزل يظهر فورًا ويُحفظ.',
+      addDummy: 'إضافة ملحق', noDummies: 'لا توجد ملحقات وهمية بعد', type: 'النوع', gControls: 'التحكم', gClimate: 'المناخ', gSensors: 'المستشعرات',
+      fan: 'مروحة', lock: 'قفل', garage: 'باب المرآب', blinds: 'ستارة', door: 'باب', window: 'نافذة', thermostat: 'منظم الحرارة', ac: 'مكيّف',
+      purifier: 'منقي الهواء', humidifier: 'مرطّب', valve: 'صنبور / رشاش', security: 'نظام أمان', button: 'زر',
+      contact: 'مستشعر تلامس', motion: 'مستشعر حركة', occupancy: 'مستشعر تواجد', leak: 'مستشعر تسرّب', smoke: 'مستشعر دخان',
+      co: 'مستشعر أول أكسيد الكربون', co2: 'مستشعر ثاني أكسيد الكربون', temperature: 'مستشعر حرارة', humidity: 'مستشعر رطوبة', light: 'مستشعر ضوء', airQuality: 'مستشعر جودة الهواء',
+      controlSwitch: 'مفتاح يشغّله', controlSwitchHelp: 'يضيف مفتاحًا: تشغيل = يعمل المستشعر. استخدمه في الأتمتة.',
+      autoOffSec: 'ينطفئ تلقائيًا بعد', value: 'القيمة', curTemp: 'الحرارة الحالية', curHum: 'الرطوبة الحالية',
+      aq1: 'ممتازة', aq2: 'جيدة', aq3: 'مقبولة', aq4: 'متدنية', aq5: 'سيئة',
+      valveType: 'النوع', vGeneric: 'صمام', vIrrigation: 'رشاش', vShower: 'دش', vFaucet: 'صنبور',
+      test: 'اختبار الآن', testing: 'جارٍ الاختبار…', testOk: 'تم الإرسال – تحقق في تطبيق المنزل', testNo: 'لا يعمل بعد – اضغط Save وأعد تشغيل Homebridge ثم حاول مجددًا',
+      duplicate: 'نسخ',
+    },
+    fr: {
+      dummies: 'Accessoires fictifs', dummiesFoot: 'Tout type d’accessoire Apple Home, sans appareil réel – pour les automatisations, les scènes et les tests. Ce que vous réglez dans Maison s’affiche aussitôt et est mémorisé.',
+      addDummy: 'Ajouter un accessoire', noDummies: 'Aucun accessoire fictif', type: 'Type', gControls: 'Commandes', gClimate: 'Climat', gSensors: 'Capteurs',
+      fan: 'Ventilateur', lock: 'Serrure', garage: 'Porte de garage', blinds: 'Store', door: 'Porte', window: 'Fenêtre', thermostat: 'Thermostat', ac: 'Climatiseur',
+      purifier: 'Purificateur d’air', humidifier: 'Humidificateur', valve: 'Robinet / arroseur', security: 'Alarme', button: 'Bouton',
+      contact: 'Capteur de contact', motion: 'Capteur de mouvement', occupancy: 'Capteur de présence', leak: 'Capteur de fuite', smoke: 'Détecteur de fumée',
+      co: 'Détecteur de monoxyde de carbone', co2: 'Capteur de dioxyde de carbone', temperature: 'Capteur de température', humidity: 'Capteur d’humidité', light: 'Capteur de lumière', airQuality: 'Capteur de qualité de l’air',
+      controlSwitch: 'Interrupteur qui le déclenche', controlSwitchHelp: 'Ajoute un interrupteur : allumé = le capteur se déclenche. À utiliser dans les automatisations.',
+      autoOffSec: 'S’éteint tout seul après', value: 'Valeur', curTemp: 'Température actuelle', curHum: 'Humidité actuelle',
+      aq1: 'Excellente', aq2: 'Bonne', aq3: 'Moyenne', aq4: 'Médiocre', aq5: 'Mauvaise',
+      valveType: 'Type', vGeneric: 'Vanne', vIrrigation: 'Arroseur', vShower: 'Douche', vFaucet: 'Robinet',
+      test: 'Tester', testing: 'Test…', testOk: 'Envoyé – regardez l’app Maison', testNo: 'Pas encore actif – appuyez sur Save, redémarrez Homebridge et réessayez',
+      duplicate: 'Dupliquer',
+    },
+    de: {
+      dummies: 'Dummy-Geräte', dummiesFoot: 'Jede Art von Apple-Home-Gerät, ohne echtes Gerät – für Automationen, Szenen und Tests. Was du in der Home-App einstellst, erscheint sofort und bleibt gespeichert.',
+      addDummy: 'Gerät hinzufügen', noDummies: 'Noch keine Dummy-Geräte', type: 'Typ', gControls: 'Steuerung', gClimate: 'Klima', gSensors: 'Sensoren',
+      fan: 'Ventilator', lock: 'Schloss', garage: 'Garagentor', blinds: 'Rollo', door: 'Tür', window: 'Fenster', thermostat: 'Thermostat', ac: 'Klimaanlage',
+      purifier: 'Luftreiniger', humidifier: 'Luftbefeuchter', valve: 'Wasserhahn / Sprinkler', security: 'Alarmanlage', button: 'Taste',
+      contact: 'Kontaktsensor', motion: 'Bewegungssensor', occupancy: 'Anwesenheitssensor', leak: 'Lecksensor', smoke: 'Rauchmelder',
+      co: 'Kohlenmonoxidsensor', co2: 'Kohlendioxidsensor', temperature: 'Temperatursensor', humidity: 'Feuchtigkeitssensor', light: 'Lichtsensor', airQuality: 'Luftqualitätssensor',
+      controlSwitch: 'Schalter, der ihn auslöst', controlSwitchHelp: 'Fügt einen Schalter hinzu: an = der Sensor löst aus. Für Automationen.',
+      autoOffSec: 'Schaltet sich aus nach', value: 'Wert', curTemp: 'Aktuelle Temperatur', curHum: 'Aktuelle Feuchtigkeit',
+      aq1: 'Ausgezeichnet', aq2: 'Gut', aq3: 'Mittel', aq4: 'Schlecht', aq5: 'Sehr schlecht',
+      valveType: 'Art', vGeneric: 'Ventil', vIrrigation: 'Sprinkler', vShower: 'Dusche', vFaucet: 'Wasserhahn',
+      test: 'Jetzt testen', testing: 'Teste…', testOk: 'Gesendet – schau in die Home-App', testNo: 'Läuft noch nicht – Save drücken, Homebridge neu starten, dann erneut versuchen',
+      duplicate: 'Duplizieren',
+    },
+    es: {
+      dummies: 'Accesorios ficticios', dummiesFoot: 'Cualquier tipo de accesorio de Apple Home, sin dispositivo real – para automatizaciones, escenas y pruebas. Lo que ajustes en la app Casa se muestra al instante y se recuerda.',
+      addDummy: 'Añadir accesorio', noDummies: 'Aún no hay accesorios ficticios', type: 'Tipo', gControls: 'Controles', gClimate: 'Clima', gSensors: 'Sensores',
+      fan: 'Ventilador', lock: 'Cerradura', garage: 'Puerta de garaje', blinds: 'Persiana', door: 'Puerta', window: 'Ventana', thermostat: 'Termostato', ac: 'Aire acondicionado',
+      purifier: 'Purificador de aire', humidifier: 'Humidificador', valve: 'Grifo / aspersor', security: 'Alarma', button: 'Botón',
+      contact: 'Sensor de contacto', motion: 'Sensor de movimiento', occupancy: 'Sensor de presencia', leak: 'Sensor de fugas', smoke: 'Detector de humo',
+      co: 'Detector de monóxido de carbono', co2: 'Sensor de dióxido de carbono', temperature: 'Sensor de temperatura', humidity: 'Sensor de humedad', light: 'Sensor de luz', airQuality: 'Sensor de calidad del aire',
+      controlSwitch: 'Interruptor que lo activa', controlSwitchHelp: 'Añade un interruptor: encendido = el sensor se activa. Úsalo en automatizaciones.',
+      autoOffSec: 'Se apaga solo tras', value: 'Valor', curTemp: 'Temperatura actual', curHum: 'Humedad actual',
+      aq1: 'Excelente', aq2: 'Buena', aq3: 'Regular', aq4: 'Mala', aq5: 'Muy mala',
+      valveType: 'Tipo', vGeneric: 'Válvula', vIrrigation: 'Aspersor', vShower: 'Ducha', vFaucet: 'Grifo',
+      test: 'Probar ahora', testing: 'Probando…', testOk: 'Enviado – mira la app Casa', testNo: 'Aún no está activo – pulsa Save, reinicia Homebridge y vuelve a probar',
+      duplicate: 'Duplicar',
+    },
+    pt: {
+      dummies: 'Acessórios fictícios', dummiesFoot: 'Qualquer tipo de acessório do Apple Home, sem aparelho real – para automações, cenas e testes. O que você ajusta no app Casa aparece na hora e fica salvo.',
+      addDummy: 'Adicionar acessório', noDummies: 'Nenhum acessório fictício ainda', type: 'Tipo', gControls: 'Controles', gClimate: 'Clima', gSensors: 'Sensores',
+      fan: 'Ventilador', lock: 'Fechadura', garage: 'Portão da garagem', blinds: 'Persiana', door: 'Porta', window: 'Janela', thermostat: 'Termostato', ac: 'Ar-condicionado',
+      purifier: 'Purificador de ar', humidifier: 'Umidificador', valve: 'Torneira / irrigador', security: 'Alarme', button: 'Botão',
+      contact: 'Sensor de contato', motion: 'Sensor de movimento', occupancy: 'Sensor de presença', leak: 'Sensor de vazamento', smoke: 'Detector de fumaça',
+      co: 'Detector de monóxido de carbono', co2: 'Sensor de dióxido de carbono', temperature: 'Sensor de temperatura', humidity: 'Sensor de umidade', light: 'Sensor de luz', airQuality: 'Sensor de qualidade do ar',
+      controlSwitch: 'Interruptor que o aciona', controlSwitchHelp: 'Adiciona um interruptor: ligado = o sensor é acionado. Use em automações.',
+      autoOffSec: 'Desliga sozinho após', value: 'Valor', curTemp: 'Temperatura atual', curHum: 'Umidade atual',
+      aq1: 'Excelente', aq2: 'Boa', aq3: 'Razoável', aq4: 'Ruim', aq5: 'Péssima',
+      valveType: 'Tipo', vGeneric: 'Válvula', vIrrigation: 'Irrigador', vShower: 'Chuveiro', vFaucet: 'Torneira',
+      test: 'Testar agora', testing: 'Testando…', testOk: 'Enviado – confira no app Casa', testNo: 'Ainda não está ativo – toque em Save, reinicie o Homebridge e tente de novo',
+      duplicate: 'Duplicar',
+    },
+    ru: {
+      dummies: 'Виртуальные аксессуары', dummiesFoot: 'Любой тип аксессуара Apple Home без реального устройства – для автоматизаций, сценариев и тестов. То, что вы задаёте в приложении «Дом», сразу отображается и запоминается.',
+      addDummy: 'Добавить аксессуар', noDummies: 'Виртуальных аксессуаров пока нет', type: 'Тип', gControls: 'Управление', gClimate: 'Климат', gSensors: 'Датчики',
+      fan: 'Вентилятор', lock: 'Замок', garage: 'Гаражные ворота', blinds: 'Жалюзи', door: 'Дверь', window: 'Окно', thermostat: 'Термостат', ac: 'Кондиционер',
+      purifier: 'Очиститель воздуха', humidifier: 'Увлажнитель', valve: 'Кран / разбрызгиватель', security: 'Сигнализация', button: 'Кнопка',
+      contact: 'Датчик контакта', motion: 'Датчик движения', occupancy: 'Датчик присутствия', leak: 'Датчик протечки', smoke: 'Датчик дыма',
+      co: 'Датчик угарного газа', co2: 'Датчик углекислого газа', temperature: 'Датчик температуры', humidity: 'Датчик влажности', light: 'Датчик освещённости', airQuality: 'Датчик качества воздуха',
+      controlSwitch: 'Выключатель, который его включает', controlSwitchHelp: 'Добавляет выключатель: вкл. = датчик срабатывает. Используйте в автоматизациях.',
+      autoOffSec: 'Выключается сам через', value: 'Значение', curTemp: 'Текущая температура', curHum: 'Текущая влажность',
+      aq1: 'Отличное', aq2: 'Хорошее', aq3: 'Среднее', aq4: 'Плохое', aq5: 'Очень плохое',
+      valveType: 'Вид', vGeneric: 'Клапан', vIrrigation: 'Разбрызгиватель', vShower: 'Душ', vFaucet: 'Кран',
+      test: 'Проверить', testing: 'Проверка…', testOk: 'Отправлено – посмотрите в приложении «Дом»', testNo: 'Ещё не работает – нажмите Save, перезапустите Homebridge и попробуйте снова',
+      duplicate: 'Дублировать',
+    },
+    uk: {
+      dummies: 'Віртуальні аксесуари', dummiesFoot: 'Будь-який тип аксесуара Apple Home без справжнього пристрою – для автоматизацій, сцен і тестів. Те, що ви задаєте в застосунку «Дім», одразу показується й запам’ятовується.',
+      addDummy: 'Додати аксесуар', noDummies: 'Віртуальних аксесуарів ще немає', type: 'Тип', gControls: 'Керування', gClimate: 'Клімат', gSensors: 'Датчики',
+      fan: 'Вентилятор', lock: 'Замок', garage: 'Гаражні ворота', blinds: 'Жалюзі', door: 'Двері', window: 'Вікно', thermostat: 'Термостат', ac: 'Кондиціонер',
+      purifier: 'Очищувач повітря', humidifier: 'Зволожувач', valve: 'Кран / розпилювач', security: 'Сигналізація', button: 'Кнопка',
+      contact: 'Датчик контакту', motion: 'Датчик руху', occupancy: 'Датчик присутності', leak: 'Датчик протікання', smoke: 'Датчик диму',
+      co: 'Датчик чадного газу', co2: 'Датчик вуглекислого газу', temperature: 'Датчик температури', humidity: 'Датчик вологості', light: 'Датчик освітлення', airQuality: 'Датчик якості повітря',
+      controlSwitch: 'Вимикач, що його вмикає', controlSwitchHelp: 'Додає вимикач: увімк. = датчик спрацьовує. Використовуйте в автоматизаціях.',
+      autoOffSec: 'Вимикається сам через', value: 'Значення', curTemp: 'Поточна температура', curHum: 'Поточна вологість',
+      aq1: 'Відмінна', aq2: 'Добра', aq3: 'Середня', aq4: 'Погана', aq5: 'Дуже погана',
+      valveType: 'Вид', vGeneric: 'Клапан', vIrrigation: 'Розпилювач', vShower: 'Душ', vFaucet: 'Кран',
+      test: 'Перевірити', testing: 'Перевірка…', testOk: 'Надіслано – подивіться в застосунку «Дім»', testNo: 'Ще не працює – натисніть Save, перезапустіть Homebridge і спробуйте знову',
+      duplicate: 'Дублювати',
+    },
+    el: {
+      dummies: 'Εικονικά αξεσουάρ', dummiesFoot: 'Κάθε είδος αξεσουάρ Apple Home, χωρίς πραγματική συσκευή – για αυτοματισμούς, σκηνές και δοκιμές. Ό,τι ρυθμίζετε στην εφαρμογή Οικία εμφανίζεται αμέσως και αποθηκεύεται.',
+      addDummy: 'Προσθήκη αξεσουάρ', noDummies: 'Δεν υπάρχουν εικονικά αξεσουάρ', type: 'Τύπος', gControls: 'Έλεγχος', gClimate: 'Κλίμα', gSensors: 'Αισθητήρες',
+      fan: 'Ανεμιστήρας', lock: 'Κλειδαριά', garage: 'Πόρτα γκαράζ', blinds: 'Στόρι', door: 'Πόρτα', window: 'Παράθυρο', thermostat: 'Θερμοστάτης', ac: 'Κλιματιστικό',
+      purifier: 'Καθαριστής αέρα', humidifier: 'Υγραντήρας', valve: 'Βρύση / ποτιστικό', security: 'Συναγερμός', button: 'Κουμπί',
+      contact: 'Αισθητήρας επαφής', motion: 'Αισθητήρας κίνησης', occupancy: 'Αισθητήρας παρουσίας', leak: 'Αισθητήρας διαρροής', smoke: 'Ανιχνευτής καπνού',
+      co: 'Ανιχνευτής μονοξειδίου του άνθρακα', co2: 'Αισθητήρας διοξειδίου του άνθρακα', temperature: 'Αισθητήρας θερμοκρασίας', humidity: 'Αισθητήρας υγρασίας', light: 'Αισθητήρας φωτός', airQuality: 'Αισθητήρας ποιότητας αέρα',
+      controlSwitch: 'Διακόπτης που τον ενεργοποιεί', controlSwitchHelp: 'Προσθέτει διακόπτη: αναμμένος = ο αισθητήρας ενεργοποιείται. Για αυτοματισμούς.',
+      autoOffSec: 'Σβήνει μόνος του μετά από', value: 'Τιμή', curTemp: 'Τρέχουσα θερμοκρασία', curHum: 'Τρέχουσα υγρασία',
+      aq1: 'Εξαιρετική', aq2: 'Καλή', aq3: 'Μέτρια', aq4: 'Κακή', aq5: 'Πολύ κακή',
+      valveType: 'Είδος', vGeneric: 'Βάνα', vIrrigation: 'Ποτιστικό', vShower: 'Ντους', vFaucet: 'Βρύση',
+      test: 'Δοκιμή τώρα', testing: 'Δοκιμή…', testOk: 'Στάλθηκε – δείτε την εφαρμογή Οικία', testNo: 'Δεν λειτουργεί ακόμα – πατήστε Save, επανεκκινήστε το Homebridge και δοκιμάστε ξανά',
+      duplicate: 'Αντιγραφή',
+    },
+    ka: {
+      dummies: 'ვირტუალური მოწყობილობები', dummiesFoot: 'Apple Home-ის ნებისმიერი ტიპის მოწყობილობა, რეალური მოწყობილობის გარეშე – ავტომატიზაციებისთვის, სცენებისა და ტესტებისთვის. რასაც Home აპში აყენებთ, მაშინვე ჩანს და ინახება.',
+      addDummy: 'მოწყობილობის დამატება', noDummies: 'ვირტუალური მოწყობილობები ჯერ არ არის', type: 'ტიპი', gControls: 'მართვა', gClimate: 'კლიმატი', gSensors: 'სენსორები',
+      fan: 'ვენტილატორი', lock: 'საკეტი', garage: 'ავტოფარეხის კარი', blinds: 'ჟალუზი', door: 'კარი', window: 'ფანჯარა', thermostat: 'თერმოსტატი', ac: 'კონდიციონერი',
+      purifier: 'ჰაერის გამწმენდი', humidifier: 'დამატენიანებელი', valve: 'ონკანი / მორწყვა', security: 'სიგნალიზაცია', button: 'ღილაკი',
+      contact: 'კონტაქტის სენსორი', motion: 'მოძრაობის სენსორი', occupancy: 'ყოფნის სენსორი', leak: 'გაჟონვის სენსორი', smoke: 'კვამლის სენსორი',
+      co: 'მხუთავი გაზის სენსორი', co2: 'ნახშირორჟანგის სენსორი', temperature: 'ტემპერატურის სენსორი', humidity: 'ტენიანობის სენსორი', light: 'სინათლის სენსორი', airQuality: 'ჰაერის ხარისხის სენსორი',
+      controlSwitch: 'ჩამრთველი, რომელიც მას რთავს', controlSwitchHelp: 'ამატებს ჩამრთველს: ჩართული = სენსორი ამოქმედდება. გამოიყენეთ ავტომატიზაციებში.',
+      autoOffSec: 'თავისით ითიშება', value: 'მნიშვნელობა', curTemp: 'მიმდინარე ტემპერატურა', curHum: 'მიმდინარე ტენიანობა',
+      aq1: 'შესანიშნავი', aq2: 'კარგი', aq3: 'საშუალო', aq4: 'ცუდი', aq5: 'ძალიან ცუდი',
+      valveType: 'სახე', vGeneric: 'სარქველი', vIrrigation: 'მორწყვა', vShower: 'შხაპი', vFaucet: 'ონკანი',
+      test: 'შემოწმება', testing: 'მოწმდება…', testOk: 'გაიგზავნა – შეამოწმეთ Home აპში', testNo: 'ჯერ არ მუშაობს – დააჭირეთ Save-ს, გადატვირთეთ Homebridge და სცადეთ ხელახლა',
+      duplicate: 'დუბლირება',
+    },
+    hi: {
+      dummies: 'डमी एक्सेसरी', dummiesFoot: 'Apple Home की कोई भी एक्सेसरी, बिना असली डिवाइस के – ऑटोमेशन, सीन और टेस्ट के लिए। Home ऐप में जो सेट करें, वह तुरंत दिखता है और याद रहता है।',
+      addDummy: 'एक्सेसरी जोड़ें', noDummies: 'अभी कोई डमी एक्सेसरी नहीं', type: 'प्रकार', gControls: 'कंट्रोल', gClimate: 'मौसम', gSensors: 'सेंसर',
+      fan: 'पंखा', lock: 'ताला', garage: 'गैराज का दरवाज़ा', blinds: 'ब्लाइंड्स', door: 'दरवाज़ा', window: 'खिड़की', thermostat: 'थर्मोस्टैट', ac: 'एयर कंडीशनर',
+      purifier: 'एयर प्यूरीफ़ायर', humidifier: 'ह्यूमिडिफ़ायर', valve: 'नल / स्प्रिंकलर', security: 'सुरक्षा सिस्टम', button: 'बटन',
+      contact: 'संपर्क सेंसर', motion: 'गति सेंसर', occupancy: 'उपस्थिति सेंसर', leak: 'रिसाव सेंसर', smoke: 'धुआँ सेंसर',
+      co: 'कार्बन मोनोऑक्साइड सेंसर', co2: 'कार्बन डाइऑक्साइड सेंसर', temperature: 'तापमान सेंसर', humidity: 'नमी सेंसर', light: 'रोशनी सेंसर', airQuality: 'वायु गुणवत्ता सेंसर',
+      controlSwitch: 'इसे चालू करने वाला स्विच', controlSwitchHelp: 'एक स्विच जोड़ता है: चालू = सेंसर सक्रिय। ऑटोमेशन में उपयोग करें।',
+      autoOffSec: 'अपने आप बंद होता है', value: 'मान', curTemp: 'वर्तमान तापमान', curHum: 'वर्तमान नमी',
+      aq1: 'उत्कृष्ट', aq2: 'अच्छी', aq3: 'ठीक', aq4: 'खराब', aq5: 'बहुत खराब',
+      valveType: 'प्रकार', vGeneric: 'वाल्व', vIrrigation: 'स्प्रिंकलर', vShower: 'शावर', vFaucet: 'नल',
+      test: 'अभी टेस्ट करें', testing: 'टेस्ट हो रहा है…', testOk: 'भेजा गया – Home ऐप देखें', testNo: 'अभी चालू नहीं – Save दबाएँ, Homebridge रीस्टार्ट करें, फिर से कोशिश करें',
+      duplicate: 'कॉपी बनाएँ',
+    },
+    zh: {
+      dummies: '虚拟配件', dummiesFoot: '任何类型的 Apple 家庭配件，无需真实设备 – 用于自动化、场景和测试。在“家庭” App 中的设置会立即显示并被记住。',
+      addDummy: '添加配件', noDummies: '还没有虚拟配件', type: '类型', gControls: '控制', gClimate: '气候', gSensors: '传感器',
+      fan: '风扇', lock: '门锁', garage: '车库门', blinds: '百叶窗', door: '门', window: '窗', thermostat: '恒温器', ac: '空调',
+      purifier: '空气净化器', humidifier: '加湿器', valve: '水龙头 / 喷灌', security: '安防系统', button: '按钮',
+      contact: '接触传感器', motion: '运动传感器', occupancy: '有人传感器', leak: '漏水传感器', smoke: '烟雾传感器',
+      co: '一氧化碳传感器', co2: '二氧化碳传感器', temperature: '温度传感器', humidity: '湿度传感器', light: '光照传感器', airQuality: '空气质量传感器',
+      controlSwitch: '触发它的开关', controlSwitchHelp: '添加一个开关：打开 = 传感器被触发。可用于自动化。',
+      autoOffSec: '自动关闭时间', value: '数值', curTemp: '当前温度', curHum: '当前湿度',
+      aq1: '优', aq2: '良', aq3: '一般', aq4: '较差', aq5: '差',
+      valveType: '种类', vGeneric: '阀门', vIrrigation: '喷灌', vShower: '淋浴', vFaucet: '水龙头',
+      test: '立即测试', testing: '测试中…', testOk: '已发送 – 请查看“家庭” App', testNo: '尚未运行 – 请点 Save，重启 Homebridge 后再试',
+      duplicate: '复制',
+    },
+    ja: {
+      dummies: 'ダミーアクセサリ', dummiesFoot: '実際のデバイスなしで、あらゆる種類の Apple ホームアクセサリを作成 – オートメーション、シーン、テスト用。ホームアプリで設定した内容はすぐに反映され、保存されます。',
+      addDummy: 'アクセサリを追加', noDummies: 'ダミーアクセサリはまだありません', type: '種類', gControls: 'コントロール', gClimate: '空調', gSensors: 'センサー',
+      fan: '扇風機', lock: 'ロック', garage: 'ガレージドア', blinds: 'ブラインド', door: 'ドア', window: '窓', thermostat: 'サーモスタット', ac: 'エアコン',
+      purifier: '空気清浄機', humidifier: '加湿器', valve: '蛇口 / スプリンクラー', security: 'セキュリティシステム', button: 'ボタン',
+      contact: '接触センサー', motion: '人感センサー', occupancy: '在室センサー', leak: '水漏れセンサー', smoke: '煙センサー',
+      co: '一酸化炭素センサー', co2: '二酸化炭素センサー', temperature: '温度センサー', humidity: '湿度センサー', light: '照度センサー', airQuality: '空気質センサー',
+      controlSwitch: '作動させるスイッチ', controlSwitchHelp: 'スイッチを追加：オン = センサーが作動。オートメーションで使えます。',
+      autoOffSec: '自動でオフまで', value: '値', curTemp: '現在の温度', curHum: '現在の湿度',
+      aq1: '非常に良い', aq2: '良い', aq3: '普通', aq4: '悪い', aq5: '非常に悪い',
+      valveType: '種類', vGeneric: 'バルブ', vIrrigation: 'スプリンクラー', vShower: 'シャワー', vFaucet: '蛇口',
+      test: '今すぐテスト', testing: 'テスト中…', testOk: '送信しました – ホームアプリを確認してください', testNo: 'まだ動作していません – Save を押して Homebridge を再起動し、もう一度お試しください',
+      duplicate: '複製',
+    },
+  };
+  for (const [l, v] of Object.entries(T2)) Object.assign(T[l], v);
+
   const PLATFORM = 'LoopSensor';
   const app = document.getElementById('ls-app');
-  let cfg = { platform: PLATFORM, name: 'Loop Sensor', loops: [], guards: [] };
+  let cfg = { platform: PLATFORM, name: 'Loop Sensor', loops: [], guards: [], dummies: [] };
   const open = new Set(); // which items are expanded (by object)
   let armedDelete = null;
 
@@ -478,9 +682,10 @@
     saveTimer = setTimeout(() => {
       const out = JSON.parse(JSON.stringify(cfg));
       // only the needed keys: an item that is on has no "enabled" key, exactly like before
-      for (const list of [out.loops, out.guards]) for (const it of list) if (it.enabled !== false) delete it.enabled;
+      for (const list of [out.loops, out.guards, out.dummies]) for (const it of list) if (it.enabled !== false) delete it.enabled;
       if (out.language === 'en') delete out.language;
       if (!out.guards.length) delete out.guards;
+      if (!out.dummies.length) delete out.dummies;
       homebridge.updatePluginConfig([out]);
     }, 250);
   }
@@ -506,6 +711,8 @@
         // the name in the header follows as you type (no redraw, so the keyboard stays open)
         const nameEl = key === 'name' && e.target.closest('.ls-card') && e.target.closest('.ls-card').querySelector('.ls-name');
         if (nameEl) nameEl.textContent = v.trim() || '—';
+        const warn = key === 'name' && v.trim() && e.target.closest('.ls-card') && e.target.closest('.ls-card').querySelector('.ls-warn');
+        if (warn) warn.remove();
         save();
       } });
   }
@@ -543,7 +750,35 @@
   }
 
   // one item: header (icon, name, summary, toggle, ▾) + its settings
-  function card(item, icon, color, summary, body, list) {
+  // "Test now": asks the running plugin to trigger the sensor once
+  const testing = new Set();
+  async function runTest(kind, item) {
+    if (testing.has(item)) return;
+    testing.add(item); render();
+    let res = { ok: false };
+    try { res = await homebridge.request('/test', { kind, name: (item.name || '').trim() }); } catch (e) { console.error(e); }
+    testing.delete(item); render();
+    if (res && res.ok) homebridge.toast.success(t('testOk'), item.name);
+    else homebridge.toast.warning(t('testNo'), item.name);
+  }
+  function duplicate(list, item) {
+    const copy = JSON.parse(JSON.stringify(item));
+    const base = (item.name || '').trim().replace(/\s+\d+$/, '') || t('name');
+    let i = 2;
+    while (list.some((x) => (x.name || '').trim() === `${base} ${i}`)) i++;
+    copy.name = `${base} ${i}`;
+    list.splice(list.indexOf(item) + 1, 0, copy);
+    open.add(copy);
+    change(true);
+  }
+  function actions(list, item, kind, testable) {
+    return h('div', { class: 'ls-row', style: 'gap:8px' },
+      testable ? h('button', { type: 'button', class: 'ls-chip', disabled: testing.has(item) || !!nameProblem(list, item),
+        onclick: () => runTest(kind, item) }, testing.has(item) ? '⏳ ' + t('testing') : '▶︎ ' + t('test')) : null,
+      h('button', { type: 'button', class: 'ls-chip', onclick: () => duplicate(list, item) }, '⧉ ' + t('duplicate')));
+  }
+
+  function card(item, icon, color, summary, body, list, kind, testable) {
     const on = item.enabled !== false;
     const isOpen = open.has(item);
     const problem = nameProblem(list, item);
@@ -558,7 +793,7 @@
         h('div', { class: 'ls-chev', 'aria-hidden': 'true' }, '▾')),
       problem ? h('div', { class: 'ls-warn' }, '⚠️ ' + problem) : null,
       !on ? h('div', { class: 'ls-foot', style: 'margin:0 16px 10px' }, t('offNote')) : null,
-      isOpen ? h('div', { class: 'ls-body' }, body, deleteButton(list, item)) : null);
+      isOpen ? h('div', { class: 'ls-body' }, body, actions(list, item, kind, testable), deleteButton(list, item)) : null);
   }
 
   function loopCard(item) {
@@ -593,7 +828,7 @@
         row(t('debug'), toggle(!!item.debug, (v) => { item.debug = v; change(false); })),
       ] : null,
     ];
-    return card(item, icon, color, summary, body, cfg.loops);
+    return card(item, icon, color, summary, body, cfg.loops, 'loop', mode !== 'switch');
   }
 
   function guardCard(item) {
@@ -624,7 +859,58 @@
         row(t('remember'), toggle(item.rememberState !== false, (v) => { item.rememberState = v; change(false); }), t('rememberHelp')),
       ] : null,
     ];
-    return card(item, '🛡️', '#34c759', summary, body, cfg.guards);
+    return card(item, '🛡️', '#34c759', summary, body, cfg.guards, 'guard', true);
+  }
+
+  // ---------- dummy accessories ----------
+  const DTYPES = [
+    ['gControls', [['switch', '🔘', 'tSwitch'], ['outlet', '🔌', 'tOutlet'], ['lightbulb', '💡', 'tLight'], ['fan', '🌀', 'fan'], ['lock', '🔒', 'lock'],
+      ['garage', '🚗', 'garage'], ['blinds', '🪟', 'blinds'], ['door', '🚪', 'door'], ['window', '🪟', 'window'], ['valve', '🚰', 'valve'],
+      ['security', '🚨', 'security'], ['button', '🔲', 'button']]],
+    ['gClimate', [['ac', '❄️', 'ac'], ['thermostat', '🌡️', 'thermostat'], ['purifier', '🍃', 'purifier'], ['humidifier', '💧', 'humidifier']]],
+    ['gSensors', [['contact', '🚪', 'contact'], ['motion', '🏃', 'motion'], ['occupancy', '🧍', 'occupancy'], ['leak', '💦', 'leak'],
+      ['smoke', '🔥', 'smoke'], ['co', '⚠️', 'co'], ['co2', '🫧', 'co2'], ['temperature', '🌡️', 'temperature'], ['humidity', '💧', 'humidity'],
+      ['light', '☀️', 'light'], ['airQuality', '🌬️', 'airQuality']]],
+  ];
+  const DCOLOR = { gControls: '#ff9f0a', gClimate: '#0a84ff', gSensors: '#bf5af2' };
+  const DINFO = {};
+  for (const [g, list] of DTYPES) for (const [type, icon, key] of list) DINFO[type] = { group: g, icon, key };
+  const BOOL_SENSORS = ['contact', 'motion', 'occupancy', 'leak', 'smoke', 'co', 'co2'];
+  const VALUE_SENSORS = { temperature: ['°C', 22], humidity: ['%', 50], light: ['lux', 100] };
+  const POWER = ['switch', 'outlet', 'lightbulb', 'fan', 'valve', 'purifier', 'humidifier', 'ac'];
+
+  function dummyCard(item) {
+    const type = DINFO[item.type] ? item.type : 'switch';
+    const info = DINFO[type];
+    const sensor = BOOL_SENSORS.includes(type);
+    const withSwitch = sensor && item.controlSwitch !== false;
+    const typeSelect = h('select', { onchange: (e) => { item.type = e.target.value; change(true); } },
+      DTYPES.map(([g, list]) => h('optgroup', { label: t(g) },
+        list.map(([v, icon, key]) => h('option', { value: v, selected: v === type }, icon + ' ' + t(key))))));
+    const moreKey = 'dmore:' + cfg.dummies.indexOf(item);
+    const moreOpen = open.has(moreKey);
+    const sec = h('span', { class: 'ls-pill' }, t('pulseUnit'));
+    const body = [
+      row(t('name'), text(item, 'name', t(info.key), true)),
+      row(t('type'), typeSelect),
+      sensor ? row(t('controlSwitch'), toggle(withSwitch, (v) => { if (v) delete item.controlSwitch; else item.controlSwitch = false; change(true); }), t('controlSwitchHelp')) : null,
+      withSwitch ? row(t('switchName'), text(item, 'switchName', t('optional'))) : null,
+      POWER.includes(type) || withSwitch ? row(t('autoOffSec'), [num(item, 'autoOffSeconds', 0, 0), sec], t('autoOffHelp')) : null,
+      VALUE_SENSORS[type] ? row(t('value'), [num(item, 'value', VALUE_SENSORS[type][1]), h('span', { class: 'ls-pill' }, VALUE_SENSORS[type][0])]) : null,
+      type === 'airQuality' ? row(t('value'), select(item, 'value', '1', [1, 2, 3, 4, 5].map((n) => [String(n), t('aq' + n)]))) : null,
+      type === 'ac' || type === 'thermostat' ? row(t('curTemp'), [num(item, 'value', type === 'ac' ? 24 : 22), h('span', { class: 'ls-pill' }, '°C')]) : null,
+      type === 'humidifier' ? row(t('curHum'), [num(item, 'value', 50, 0, 100), h('span', { class: 'ls-pill' }, '%')]) : null,
+      type === 'valve' ? row(t('valveType'), select(item, 'valveType', 'generic',
+        [['generic', t('vGeneric')], ['irrigation', t('vIrrigation')], ['shower', t('vShower')], ['faucet', t('vFaucet')]])) : null,
+      type !== 'button' && !VALUE_SENSORS[type] && type !== 'airQuality' ? h('div', { class: 'ls-row', role: 'button', tabindex: '0', style: 'cursor:pointer;color:var(--ls-blue)',
+        onclick: () => { open.has(moreKey) ? open.delete(moreKey) : open.add(moreKey); render(); } },
+        h('div', { class: 'ls-label' }, t('more')), h('div', { class: 'ls-chev', style: moreOpen ? 'transform:rotate(180deg)' : '' }, '▾')) : null,
+      moreOpen && type !== 'button' && !VALUE_SENSORS[type] && type !== 'airQuality' ? [
+        row(t('remember'), toggle(item.rememberState !== false, (v) => { item.rememberState = v; change(false); }), t('rememberHelp')),
+        sensor ? row(t('pulse'), [num(item, 'pulseSeconds', 2, 1, 60), sec]) : null,
+      ] : null,
+    ];
+    return card(item, info.icon, DCOLOR[info.group], t(info.key), body, cfg.dummies, 'dummy', sensor || type === 'button');
   }
 
   function render() {
@@ -650,7 +936,14 @@
       h('button', { type: 'button', class: 'ls-btn',
         onclick: () => { const it = { name: '', conditionName: t('conditionPh'), delay: 30, delayUnit: 'minutes', inputs: [''] }; cfg.guards.push(it); open.add(it); change(true); } },
         h('b', {}, '＋'), t('addGuard')),
-      h('div', { class: 'ls-foot', style: 'margin-bottom:10px' }, t('guardsFoot')),
+      h('div', { class: 'ls-foot' }, t('guardsFoot')),
+
+      h('div', { class: 'ls-h' }, t('dummies')),
+      cfg.dummies.length ? cfg.dummies.map(dummyCard) : h('div', { class: 'ls-group' }, row(h('span', { style: 'color:var(--ls-sub)' }, t('noDummies')))),
+      h('button', { type: 'button', class: 'ls-btn',
+        onclick: () => { const it = { name: '', type: 'switch' }; cfg.dummies.push(it); open.add(it); change(true); } },
+        h('b', {}, '＋'), t('addDummy')),
+      h('div', { class: 'ls-foot', style: 'margin-bottom:10px' }, t('dummiesFoot')),
     ].flat(Infinity).filter(Boolean));
   }
 
@@ -661,6 +954,7 @@
       if (found) cfg = Object.assign({ platform: PLATFORM, name: 'Loop Sensor' }, found);
       cfg.loops = Array.isArray(cfg.loops) ? cfg.loops : [];
       cfg.guards = Array.isArray(cfg.guards) ? cfg.guards : [];
+      cfg.dummies = Array.isArray(cfg.dummies) ? cfg.dummies : [];
       if (!found) save(); // first time: the platform block is created, so Save works right away
     } catch (e) {
       console.error(e);

@@ -38,6 +38,8 @@ A HomeKit switch that pulses a sensor every X minutes while it's on. When the sw
 2. Pick the language at the top (🌐 **Language**). English is the default. You can choose 🇺🇸 English, 🇮🇱 עברית, 🇸🇦 العربية, 🇫🇷 Français, 🇩🇪 Deutsch, 🇪🇸 Español, 🇧🇷 Português, 🇷🇺 Русский, 🇺🇦 Українська, 🇬🇷 Ελληνικά, 🇬🇪 ქართული, 🇮🇳 हिन्दी, 🇨🇳 中文 or 🇯🇵 日本語. Only the settings screen changes.
 3. Every loop and guard has an **on/off toggle**. Off = it stays in HomeKit and your automations are kept, but it does nothing until you turn it back on.
 4. Tap the **▾** arrow to edit an item: name, mode, times, sensor type and more options.
+   - **▶︎ Test now** – triggers the sensor once right away, so you can check your Home automation without waiting (works after the item is saved and Homebridge was restarted).
+   - **⧉ Duplicate** – a copy with the same settings, just give it a new name.
 5. Tap **Save**, then restart Homebridge (or the plugin's child bridge).
 
 **עברית** – מסך ההגדרות נראה כמו ההגדרות באייפון:
@@ -46,7 +48,33 @@ A HomeKit switch that pulses a sensor every X minutes while it's on. When the sw
 2. בוחרים שפה למעלה (🌐 **שפה**). ברירת המחדל היא אנגלית, ויש 14 שפות, כולל עברית. רק מסך ההגדרות משתנה.
 3. לכל לופ ושומר יש **מתג הפעלה/כיבוי**. כבוי = נשאר ב‑HomeKit והאוטומציות נשמרות, אבל לא עושה כלום עד שמדליקים שוב.
 4. לוחצים על החץ **▾** כדי לערוך: שם, מצב, זמנים, סוג חיישן ואפשרויות נוספות.
+   - **▶︎ בדיקה עכשיו** – מפעיל את החיישן פעם אחת מיד, כדי לבדוק את האוטומציה בבית בלי לחכות (עובד אחרי שהפריט נשמר ו‑Homebridge הופעל מחדש).
+   - **⧉ שכפול** – עותק עם אותן הגדרות, רק נותנים לו שם חדש.
 5. לוחצים **Save** ועושים הפעלה מחדש ל‑Homebridge (או ל‑Child Bridge של הפלאגין).
+
+## 🧩 Dummy accessories · אביזרי דמה
+
+**English** – Any kind of Apple Home accessory, without a real device: for automations, scenes and tests. What you set in the Home app shows right away and is remembered after a restart.
+
+1. In the settings screen, scroll to **Dummy accessories** and tap **＋ Add accessory**.
+2. Give it a name and pick the **Type**:
+   - **Controls:** switch, outlet, light bulb, fan, lock, garage door, blinds, door, window, faucet / sprinkler, security system, button
+   - **Climate:** air conditioner, thermostat, air purifier, humidifier
+   - **Sensors:** contact, motion, occupancy, leak, smoke, carbon monoxide, carbon dioxide, temperature, humidity, light, air quality
+3. Sensors get a **switch that triggers them** (on = the sensor is triggered) – use it in automations. You can turn that switch off.
+4. Optional: **Turns off by itself after X seconds**, a fixed value for number sensors (temperature, humidity, light, air quality), and **▶︎ Test now** for sensors and buttons.
+5. Tap **Save** and restart Homebridge.
+
+**עברית** – כל סוג של אביזר ב‑Apple Home, בלי מכשיר אמיתי: לאוטומציות, תרחישים ובדיקות. מה שמגדירים באפליקציית הבית מוצג מיד ונשמר גם אחרי הפעלה מחדש.
+
+1. במסך ההגדרות גוללים ל**אביזרי דמה** ולוחצים **＋ הוספת אביזר**.
+2. נותנים שם ובוחרים **סוג**:
+   - **שליטה:** מתג, שקע, נורה, מאוורר, מנעול, דלת חניה, תריס, דלת, חלון, ברז / ממטרה, מערכת אזעקה, כפתור
+   - **אקלים:** מזגן, תרמוסטט, מטהר אוויר, מכשיר אדים
+   - **חיישנים:** מגע, תנועה, נוכחות, נזילה, עשן, פחמן חד־חמצני, פחמן דו־חמצני, טמפרטורה, לחות, אור, איכות אוויר
+3. לחיישנים יש **מתג שמפעיל אותם** (דלוק = החיישן מופעל) – משתמשים בו באוטומציות. אפשר לכבות את המתג הזה.
+4. לא חובה: **נכבה לבד אחרי X שניות**, ערך קבוע לחיישני מספרים (טמפרטורה, לחות, אור, איכות אוויר), ו**▶︎ בדיקה עכשיו** לחיישנים ולכפתורים.
+5. לוחצים **Save** ומפעילים מחדש את Homebridge.
 
 ## למה זה טוב
 אוטומציות שחוזרות על עצמן, למשל: "כל 2 דקות, אם המזגן דלוק והחלון בחדר פתוח – ההומפוד מכריז".

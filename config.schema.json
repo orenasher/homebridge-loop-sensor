@@ -335,6 +335,103 @@
           "ja"
         ],
         "description": "Language of the settings screen only. The plugin works the same in every language."
+      },
+      "dummies": {
+        "title": "Dummy accessories",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "title": "Active",
+              "type": "boolean",
+              "default": true
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "type": {
+              "title": "Type",
+              "type": "string",
+              "default": "switch",
+              "enum": [
+                "switch",
+                "outlet",
+                "lightbulb",
+                "fan",
+                "lock",
+                "garage",
+                "blinds",
+                "door",
+                "window",
+                "valve",
+                "security",
+                "button",
+                "ac",
+                "thermostat",
+                "purifier",
+                "humidifier",
+                "contact",
+                "motion",
+                "occupancy",
+                "leak",
+                "smoke",
+                "co",
+                "co2",
+                "temperature",
+                "humidity",
+                "light",
+                "airQuality"
+              ]
+            },
+            "controlSwitch": {
+              "title": "Switch that triggers the sensor",
+              "type": "boolean",
+              "default": true
+            },
+            "switchName": {
+              "title": "Switch name (optional)",
+              "type": "string"
+            },
+            "autoOffSeconds": {
+              "title": "Turns off by itself after (seconds, 0 = never)",
+              "type": "number",
+              "default": 0,
+              "minimum": 0
+            },
+            "value": {
+              "title": "Value (number sensors, current temperature/humidity)",
+              "type": "number"
+            },
+            "valveType": {
+              "title": "Valve kind",
+              "type": "string",
+              "default": "generic",
+              "enum": [
+                "generic",
+                "irrigation",
+                "shower",
+                "faucet"
+              ]
+            },
+            "pulseSeconds": {
+              "title": "Test: sensor stays on (seconds)",
+              "type": "number",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 60
+            },
+            "rememberState": {
+              "title": "Remember after restart",
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
       }
     },
     "required": [
@@ -517,6 +614,33 @@
                 "guards[].rememberState"
               ]
             }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dummies",
+      "type": "array",
+      "notitle": false,
+      "orderable": false,
+      "buttonText": "Add accessory",
+      "items": [
+        {
+          "type": "fieldset",
+          "title": "Dummy",
+          "expandable": true,
+          "expanded": true,
+          "items": [
+            "dummies[].enabled",
+            "dummies[].name",
+            "dummies[].type",
+            "dummies[].controlSwitch",
+            "dummies[].switchName",
+            "dummies[].autoOffSeconds",
+            "dummies[].value",
+            "dummies[].valveType",
+            "dummies[].pulseSeconds",
+            "dummies[].rememberState"
           ]
         }
       ]

@@ -11,6 +11,7 @@ function fakeApi() {
     onGet(fn) { this.getter = fn; return this; }
     onSet(fn) { this.setter = fn; return this; }
     updateValue(v) { this.value = v; this.history.push(v); return this; }
+    setProps(p) { this.props = p; return this; }
   }
   const C = {
     Manufacturer: 'Manufacturer', Model: 'Model', SerialNumber: 'SerialNumber', Name: 'Name',
@@ -27,6 +28,9 @@ function fakeApi() {
   C.LeakDetected = new String('LeakDetected');
   C.LeakDetected.LEAK_NOT_DETECTED = 0; C.LeakDetected.LEAK_DETECTED = 1;
 
+  // every other characteristic is just its own name
+  const C2 = new Proxy(C, { get: (o, k) => (k in o ? o[k] : typeof k === 'string' ? k : undefined) });
+
   class Service {
     constructor(type, name, subtype) { this.UUID = type.UUID; this.type = type; this.subtype = subtype; this.chars = {}; }
     getCharacteristic(c) {
@@ -40,7 +44,10 @@ function fakeApi() {
     setPrimaryService() {}
   }
   const S = {};
-  for (const n of ['AccessoryInformation', 'Switch', 'Outlet', 'Lightbulb', 'ContactSensor', 'MotionSensor', 'OccupancySensor', 'LeakSensor']) {
+  for (const n of ['AccessoryInformation', 'Switch', 'Outlet', 'Lightbulb', 'ContactSensor', 'MotionSensor', 'OccupancySensor', 'LeakSensor',
+    'Fanv2', 'LockMechanism', 'GarageDoorOpener', 'WindowCovering', 'Door', 'Window', 'Thermostat', 'HeaterCooler', 'AirPurifier',
+    'HumidifierDehumidifier', 'Valve', 'SecuritySystem', 'StatelessProgrammableSwitch', 'SmokeSensor', 'CarbonMonoxideSensor',
+    'CarbonDioxideSensor', 'TemperatureSensor', 'HumiditySensor', 'LightSensor', 'AirQualitySensor']) {
     S[n] = { UUID: n };
   }
   class PlatformAccessory {
@@ -55,7 +62,7 @@ function fakeApi() {
   }
   const handlers = {};
   const api = {
-    hap: { Service: S, Characteristic: C, uuid: { generate: (s) => 'uuid-' + s } },
+    hap: { Service: S, Characteristic: C2, uuid: { generate: (s) => 'uuid-' + s } },
     platformAccessory: PlatformAccessory,
     registered: [], unregistered: [],
     registerPlatform(p, n, cls) { this.cls = cls; },
@@ -312,4 +319,95 @@ test('enabled: false keeps the accessory but does nothing; missing enabled works
   assert.strictEqual(g.sensorChar.history.filter((v) => v === 1).length, 0, 'disabled guard never fires');
   platform.loops.forEach((l) => l.stop(false));
   mock.timers.reset();
+});
+
+test('dummies: every type builds, mirrors the Home app, remembers, and turns off', () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  const { DUMMY_TYPES } = require('./index.js');
+  const cfg = { dummies: DUMMY_TYPES.map((type) => ({ name: 'D ' + type, type })) };
+  const { platform, api } = boot(cfg);
+  const d = Object.fromEntries(platform.loops.map((h) => [h.type, h]));
+  assert.strictEqual(platform.loops.length, DUMMY_TYPES.length, 'one accessory per type');
+  const ch = (x, c) => x.service.getCharacteristic(c);
+  // lock: target -> current
+  ch(d.lock, 'LockTargetState').setter(0);
+  assert.strictEqual(ch(d.lock, 'LockCurrentState').value, 0);
+  // AC: cooling when on + cool
+  ch(d.ac, 'Active').setter(1);
+  assert.strictEqual(ch(d.ac, 'CurrentHeaterCoolerState').value, 3);
+  // blinds: position follows
+  ch(d.blinds, 'TargetPosition').setter(70);
+  assert.strictEqual(ch(d.blinds, 'CurrentPosition').value, 70);
+  // contact sensor: its switch opens it
+  d.contact.control.getCharacteristic('On').setter(true);
+  assert.strictEqual(d.contact.sensorChar.value, 1);
+  assert.strictEqual(d.motion.sensorChar.value, false, 'motion is a boolean');
+  // test button: button pressed, sensor pulses then goes back
+  assert.strictEqual(d.button.test(), true);
+  assert.strictEqual(ch(d.button, 'ProgrammableSwitchEvent').value, 0);
+  assert.strictEqual(d.smoke.test(), true);
+  assert.strictEqual(d.smoke.sensorChar.value, 1);
+  mock.timers.tick(2000);
+  assert.strictEqual(d.smoke.sensorChar.value, 0);
+  assert.strictEqual(d.switch.test(), false, 'nothing to test on a switch');
+  assert.strictEqual(ch(d.temperature, 'CurrentTemperature').value, 22);
+  // restart: state is back
+  platform.loops.forEach((l) => l.stop(false));
+  const again = boot(cfg, api.registered);
+  const d2 = Object.fromEntries(again.platform.loops.map((h) => [h.type, h]));
+  assert.strictEqual(d2.lock.service.getCharacteristic('LockCurrentState').value, 0, 'lock remembered');
+  assert.strictEqual(d2.blinds.service.getCharacteristic('CurrentPosition').value, 70, 'blinds remembered');
+  assert.strictEqual(d2.contact.sensorChar.value, 1, 'sensor remembered');
+  again.platform.loops.forEach((l) => l.stop(false));
+  // turned off: power goes back off, sensor switch goes back off
+  const off = boot({ dummies: [{ name: 'S', type: 'switch', enabled: false }, { name: 'C', type: 'contact', enabled: false, autoOffSeconds: 5 }] });
+  const [sw, c] = off.platform.loops;
+  sw.service.getCharacteristic('On').setter(true);
+  mock.timers.tick(300);
+  assert.strictEqual(sw.service.getCharacteristic('On').value, false);
+  c.control.getCharacteristic('On').setter(true);
+  mock.timers.tick(300);
+  assert.strictEqual(c.sensorChar.value, 0);
+  mock.timers.reset();
+});
+
+test('dummies: auto-off, fixed values, changing the type keeps one accessory', () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  const { platform, api } = boot({ dummies: [
+    { name: 'Bell', type: 'switch', autoOffSeconds: 3 },
+    { name: 'Lux', type: 'light', value: 0 },
+    { name: 'Hidden', type: 'leak', controlSwitch: false },
+  ] });
+  const [bell, lux, hidden] = platform.loops;
+  bell.service.getCharacteristic('On').setter(true);
+  mock.timers.tick(3000);
+  assert.strictEqual(bell.service.getCharacteristic('On').value, false, 'auto-off');
+  assert.strictEqual(lux.service.getCharacteristic('CurrentAmbientLightLevel').value, 0.0001, 'light level clamped');
+  assert.strictEqual(hidden.control, undefined, 'no switch when turned off in the settings');
+  platform.loops.forEach((l) => l.stop(false));
+  const again = boot({ dummies: [{ name: 'Bell', type: 'lock' }] }, api.registered);
+  const acc = again.platform.loops[0].accessory;
+  assert.deepStrictEqual(acc.services.map((x) => x.UUID).sort(), ['AccessoryInformation', 'LockMechanism']);
+  mock.timers.reset();
+});
+
+test('test button: a file in <storage>/loop-sensor/ pulses the sensor and is answered', async () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ls-'));
+  const api = fakeApi();
+  api.user = { storagePath: () => dir };
+  plugin(api);
+  const platform = new api.cls(log, { loops: [{ name: 'L', interval: 1 }] }, api);
+  api.emit('didFinishLaunching');
+  const cmd = path.join(dir, 'loop-sensor', 't1.cmd.json');
+  fs.writeFileSync(cmd, JSON.stringify({ kind: 'loop', name: 'L' }));
+  const done = cmd.replace('.cmd.json', '.done.json');
+  for (let i = 0; i < 50 && !fs.existsSync(done); i++) await new Promise((r) => setTimeout(r, 20));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(done, 'utf8')), { ok: true, found: true });
+  assert.strictEqual(platform.loops[0].sensorChar.value, 1, 'pulsed');
+  platform.loops.forEach((l) => l.stop(false));
+  platform.watcher.close();
+  fs.rmSync(dir, { recursive: true, force: true });
 });

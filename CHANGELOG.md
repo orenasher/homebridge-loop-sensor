@@ -1,5 +1,14 @@
 # Changelog · מה חדש
 
+## 1.5.0
+
+- ▶︎ **Test now** – every loop and guard (and dummy sensors and buttons) has a **Test now** button in the settings screen. It triggers the sensor once right away, so you can check your Home automation without waiting. The switch and the countdown are not touched.
+- ⧉ **Duplicate** – one tap makes a copy of a loop, guard or dummy accessory with the same settings. Just give it a new name.
+- 🧩 **Dummy accessories** – a new category for any kind of Apple Home accessory without a real device: switch, outlet, light bulb, fan, lock, garage door, blinds, door, window, faucet / sprinkler, security system, button, air conditioner, thermostat, air purifier, humidifier, and contact, motion, occupancy, leak, smoke, CO, CO₂, temperature, humidity, light and air quality sensors. What you set in the Home app shows right away and is remembered. Sensors come with a switch that triggers them. The category is empty until you add something, and nothing you already have changes.
+- ▶︎ **בדיקה עכשיו** – לכל לופ ושומר (ולחיישני וכפתורי דמה) יש במסך ההגדרות כפתור **בדיקה עכשיו**. הוא מפעיל את החיישן פעם אחת מיד, כדי לבדוק את האוטומציה בבית בלי לחכות. המתג והספירה לא משתנים.
+- ⧉ **שכפול** – לחיצה אחת יוצרת עותק של לופ, שומר או אביזר דמה עם אותן הגדרות. רק נותנים לו שם חדש.
+- 🧩 **אביזרי דמה** – קטגוריה חדשה לכל סוג של אביזר ב‑Apple Home בלי מכשיר אמיתי: מתג, שקע, נורה, מאוורר, מנעול, דלת חניה, תריס, דלת, חלון, ברז / ממטרה, מערכת אזעקה, כפתור, מזגן, תרמוסטט, מטהר אוויר, מכשיר אדים, וחיישני מגע, תנועה, נוכחות, נזילה, עשן, CO, CO₂, טמפרטורה, לחות, אור ואיכות אוויר. מה שמגדירים באפליקציית הבית מוצג מיד ונשמר. לחיישנים יש מתג שמפעיל אותם. הקטגוריה ריקה עד שמוסיפים משהו, ושום דבר קיים לא משתנה.
+
 ## 1.4.0
 
 - ⚙️ **A new settings screen, like iPhone Settings** – every loop and guard is a card with an **on/off toggle** and a **▾** arrow that opens its settings. Mode, start and units are segmented buttons, and the extra options sit under "More options". A loop that is turned off stays in HomeKit and keeps your automations, but does nothing until you turn it back on. Everything you had keeps working as before.
