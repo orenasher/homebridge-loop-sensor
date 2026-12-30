@@ -1,6 +1,73 @@
 <style>
-  /* community banner + what's new on top, then the regular settings form */
+  /* community banner + what's new on top, then the iPhone-style settings */
   .oa-community a:hover { opacity: .9; }
+
+  #ls-app { --ls-card: rgba(128,128,128,.12); --ls-line: rgba(128,128,128,.28); --ls-sub: rgba(128,128,128,1);
+    --ls-green: #34c759; --ls-blue: #0a84ff; --ls-red: #ff3b30; --ls-off: rgba(120,120,128,.36);
+    font-size: 16px; line-height: 1.35; -webkit-font-smoothing: antialiased; }
+  #ls-app * { box-sizing: border-box; }
+  #ls-app .ls-h { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em;
+    color: var(--ls-sub); margin: 22px 16px 7px; }
+  #ls-app .ls-foot { font-size: 13px; color: var(--ls-sub); margin: 7px 16px 0; }
+  #ls-app .ls-group { background: var(--ls-card); border-radius: 14px; overflow: hidden; }
+  #ls-app .ls-card { background: var(--ls-card); border-radius: 14px; overflow: hidden; margin: 0 0 10px; }
+  #ls-app .ls-row { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 16px; position: relative; }
+  #ls-app .ls-row + .ls-row::before { content: ""; position: absolute; top: 0; inset-inline-start: 16px; inset-inline-end: 0;
+    border-top: .5px solid var(--ls-line); }
+  #ls-app .ls-label { flex: 1 1 auto; min-width: 0; }
+  #ls-app .ls-label small { display: block; font-size: 12.5px; color: var(--ls-sub); margin-top: 1px; }
+  #ls-app .ls-val { flex: 0 1 55%; display: flex; justify-content: flex-end; gap: 6px; min-width: 0; }
+
+  /* the header row of an item: icon, name, toggle, ▾ */
+  #ls-app .ls-head { min-height: 62px; cursor: pointer; user-select: none; }
+  #ls-app .ls-icon { flex: none; width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center;
+    justify-content: center; font-size: 19px; color: #fff; }
+  #ls-app .ls-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #ls-app .ls-card.is-off .ls-name, #ls-app .ls-card.is-off .ls-icon { opacity: .45; }
+  #ls-app .ls-chev { flex: none; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+    color: var(--ls-sub); font-size: 18px; transition: transform .2s; }
+  #ls-app .ls-card.open .ls-chev { transform: rotate(180deg); }
+  #ls-app .ls-body { display: none; border-top: .5px solid var(--ls-line); }
+  #ls-app .ls-card.open .ls-body { display: block; }
+
+  /* iPhone toggle */
+  #ls-app .ls-toggle { position: relative; flex: none; width: 51px; height: 31px; display: inline-block; }
+  #ls-app .ls-toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+  #ls-app .ls-toggle span { position: absolute; inset: 0; border-radius: 31px; background: var(--ls-off); transition: background .25s; }
+  #ls-app .ls-toggle span::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 27px; height: 27px;
+    border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15), 0 1px 1px rgba(0,0,0,.16); transition: transform .25s; }
+  #ls-app .ls-toggle input:checked + span { background: var(--ls-green); }
+  #ls-app .ls-toggle input:checked + span::after { transform: translateX(20px); }
+  #ls-app[dir="rtl"] .ls-toggle input:checked + span::after { transform: translateX(-20px); }
+  #ls-app .ls-toggle input:focus-visible + span { outline: 2px solid var(--ls-blue); outline-offset: 2px; }
+
+  /* inputs, iPhone style: no box, value on the trailing side */
+  #ls-app input[type=text], #ls-app input[type=number], #ls-app select {
+    font: inherit; color: inherit; background: transparent; border: 0; outline: 0; text-align: end;
+    width: 100%; min-width: 0; padding: 4px 0; }
+  #ls-app input[type=number] { max-width: 90px; }
+  #ls-app input::placeholder { color: var(--ls-sub); opacity: .8; }
+  #ls-app select { width: auto; max-width: 100%; color: var(--ls-blue); cursor: pointer; text-align-last: end; }
+  #ls-app select option { color: initial; }
+  #ls-app .ls-wide { flex-wrap: wrap; }
+  #ls-app .ls-wide .ls-label { flex-basis: 100%; }
+
+  /* segmented control */
+  #ls-app .ls-seg { display: flex; width: 100%; background: rgba(118,118,128,.2); border-radius: 9px; padding: 2px; gap: 2px; }
+  #ls-app .ls-seg button { flex: 1 1 0; font: inherit; font-size: 13.5px; font-weight: 500; color: inherit; border: 0;
+    background: transparent; border-radius: 7px; padding: 7px 4px; cursor: pointer; min-width: 0; }
+  #ls-app .ls-seg button.on { background: rgba(255,255,255,.95); color: #000; font-weight: 600; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+
+  /* buttons */
+  #ls-app .ls-btn { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; color: var(--ls-blue);
+    background: var(--ls-card); border: 0; border-radius: 14px; min-height: 50px; padding: 8px 16px; cursor: pointer; text-align: start; }
+  #ls-app .ls-btn b { font-size: 22px; line-height: 1; font-weight: 400; }
+  #ls-app .ls-link { font: inherit; background: none; border: 0; color: var(--ls-blue); cursor: pointer; padding: 0; }
+  #ls-app .ls-del { color: var(--ls-red); justify-content: center; }
+  #ls-app .ls-x { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--ls-red); color: #fff;
+    font-size: 16px; line-height: 24px; padding: 0; cursor: pointer; }
+  #ls-app .ls-warn { color: var(--ls-red); font-size: 13px; padding: 0 16px 10px; }
+  #ls-app .ls-pill { font-size: 12px; font-weight: 600; color: var(--ls-sub); }
 </style>
 <!-- community-links:start -->
 <div class="oa-community" style="border-radius:16px;overflow:hidden;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:14px;line-height:1.4">
@@ -24,12 +91,581 @@
 <!-- community-links:end -->
 <!-- whats-new:start -->
 <details class="oa-whats-new" open style="border:1px solid rgba(128,128,128,.35);border-left:4px solid #25d366;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.45">
-  <summary style="cursor:pointer;font-weight:700;font-size:15px">📰 What's new in v1.3.8 · <bdi dir="rtl">מה חדש בגרסה 1.3.8</bdi></summary>
-  <ul dir="ltr" style="margin:8px 0 0;padding-left:20px;padding-right:0;text-align:left"><li style="margin:3px 0">📢 <b>A bigger WhatsApp channel banner</b> – the <b>Apple Home Israel WhatsApp channel</b> is now big at the very top of the settings screen and the guide, and every link has its network's own logo: WhatsApp, Facebook, Telegram, Instagram and TikTok. Nothing changes in how the plugin works.</li></ul>
-  <ul dir="rtl" style="margin:8px 0 0;padding-right:20px;padding-left:0;text-align:right"><li style="margin:3px 0">📢 <b>באנר גדול לערוץ הוואטסאפ</b> – <b>ערוץ הוואטסאפ של בית חכם – Apple Home Israel</b> מופיע עכשיו בגדול בראש מסך ההגדרות והמדריך, וליד כל קישור יש את הסמל של הרשת: וואטסאפ, פייסבוק, טלגרם, אינסטגרם וטיקטוק. בפעולת הפלאגין לא השתנה כלום.</li></ul>
+  <summary style="cursor:pointer;font-weight:700;font-size:15px">📰 What's new in v1.4.0 · <bdi dir="rtl">מה חדש בגרסה 1.4.0</bdi></summary>
+  <ul dir="ltr" style="margin:8px 0 0;padding-left:20px;padding-right:0;text-align:left"><li style="margin:3px 0">⚙️ <b>A new settings screen, like iPhone Settings</b> – every loop and guard is a card with an <b>on/off toggle</b> and a <b>▾</b> arrow that opens its settings. Mode, start and units are segmented buttons, and the extra options sit under "More options". A loop that is turned off stays in HomeKit and keeps your automations, but does nothing until you turn it back on. Everything you had keeps working as before.</li><li style="margin:3px 0">🌐 <b>The settings screen in 14 languages</b> – choose at the top: English (default), Hebrew, Arabic, French, German, Spanish, Portuguese, Russian, Ukrainian, Greek, Georgian, Hindi, Chinese or Japanese. Only the settings screen changes.</li></ul>
+  <ul dir="rtl" style="margin:8px 0 0;padding-right:20px;padding-left:0;text-align:right"><li style="margin:3px 0">⚙️ <b>מסך הגדרות חדש, כמו ההגדרות באייפון</b> – כל לופ ושומר הוא כרטיס עם <b>מתג הפעלה/כיבוי</b> וחץ <b>▾</b> שפותח את ההגדרות שלו. המצב, ההתחלה והיחידות הם כפתורי בחירה, והאפשרויות הנוספות נמצאות תחת "אפשרויות נוספות". לופ כבוי נשאר ב‑HomeKit והאוטומציות שלו נשמרות, אבל הוא לא עושה כלום עד שמדליקים אותו שוב. כל מה שהיה לך ממשיך לעבוד כמו קודם.</li><li style="margin:3px 0">🌐 <b>מסך ההגדרות ב‑14 שפות</b> – בוחרים למעלה: אנגלית (ברירת המחדל), עברית, ערבית, צרפתית, גרמנית, ספרדית, פורטוגזית, רוסית, אוקראינית, יוונית, גאורגית, הינדית, סינית או יפנית. רק מסך ההגדרות משתנה.</li></ul>
 </details>
 <!-- whats-new:end -->
+<div id="ls-app"></div>
 <script>
-  // the regular settings form, right below the banner
-  homebridge.showSchemaForm();
+(() => {
+  // Settings screen languages. English is the default. The plugin itself works the same in every language.
+  const LANGS = [
+    ['en', '🇺🇸', 'English'], ['he', '🇮🇱', 'עברית'], ['ar', '🇸🇦', 'العربية'], ['fr', '🇫🇷', 'Français'],
+    ['de', '🇩🇪', 'Deutsch'], ['es', '🇪🇸', 'Español'], ['pt', '🇧🇷', 'Português'], ['ru', '🇷🇺', 'Русский'],
+    ['uk', '🇺🇦', 'Українська'], ['el', '🇬🇷', 'Ελληνικά'], ['ka', '🇬🇪', 'ქართული'], ['hi', '🇮🇳', 'हिन्दी'],
+    ['zh', '🇨🇳', '中文'], ['ja', '🇯🇵', '日本語'],
+  ];
+  const RTL = ['he', 'ar'];
+
+  const T = {
+    en: {
+      language: 'Language', languageFoot: 'Only the settings screen changes. The plugin works the same in every language.',
+      loops: 'Loops & timers', loopsFoot: 'A switch that turns a sensor on every X time, once after a countdown, or a plain switch.',
+      guards: 'Window guards', guardsFoot: 'AC on + at least one window open for the chosen time → the sensor turns on once. All windows closed or AC off → the countdown is cancelled.',
+      addLoop: 'Add loop', addGuard: 'Add guard', noLoops: 'No loops yet', noGuards: 'No guards yet',
+      offNote: 'Off – stays in HomeKit, automations are kept, but it does nothing.',
+      name: 'Name', namePh: 'e.g. AC every 2 minutes', nameMissing: 'Give it a name – without a name it is skipped.', nameDup: 'This name is already used – each one needs its own name.',
+      mode: 'Mode', modeLoop: 'Loop', modeOnce: 'Once', modeSwitch: 'Switch',
+      modeLoopHelp: 'The sensor turns on every X time until the switch is turned off.',
+      modeOnceHelp: 'Countdown: the sensor turns on once and the switch turns off.',
+      modeSwitchHelp: 'Only a switch, no sensor and no timing.',
+      switchType: 'Switch type', tSwitch: 'Switch', tOutlet: 'Outlet', tLight: 'Light bulb',
+      sensorType: 'Sensor type', sContact: 'Contact (door/window)', sMotion: 'Motion', sOccupancy: 'Occupancy', sLeak: 'Leak (critical alert)',
+      every: 'Every', countdown: 'Countdown', seconds: 'seconds', minutes: 'minutes', hours: 'hours',
+      pulse: 'Sensor stays on', pulseUnit: 'sec',
+      start: 'First time', startNow: 'Right away', startAfter: 'After the time',
+      more: 'More options', autoOff: 'Turn the switch off after', autoOffUnit: 'min', autoOffHelp: '0 = never',
+      remember: 'Remember after restart', rememberHelp: 'Keeps the state when Homebridge restarts.',
+      debug: 'Log every pulse', switchName: 'Switch name', sensorName: 'Sensor name', optional: 'optional',
+      condition: 'Condition switch', conditionPh: 'AC', inputs: 'Windows & doors', addInput: 'Add window / door', inputPh: 'Living room window',
+      after: 'After', outSensor: 'Output sensor',
+      remove: 'Delete', removeSure: 'Tap again to delete',
+      sumLoop: 'Every {n} {u}', sumOnce: 'Once, after {n} {u}', sumSwitch: 'Plain switch', sumGuard: '{w} windows · after {n} {u}', off: 'Off',
+    },
+    he: {
+      language: 'שפה', languageFoot: 'רק מסך ההגדרות משתנה. הפלאגין עובד אותו דבר בכל שפה.',
+      loops: 'לופים וטיימרים', loopsFoot: 'מתג שמדליק חיישן כל X זמן, פעם אחת אחרי ספירה לאחור, או מתג רגיל.',
+      guards: 'שומר חלונות', guardsFoot: 'המזגן דלוק + לפחות חלון אחד פתוח במשך הזמן שנבחר ← החיישן נדלק פעם אחת. כל החלונות נסגרו או המזגן כבה ← הספירה מתבטלת.',
+      addLoop: 'הוספת לופ', addGuard: 'הוספת שומר', noLoops: 'אין עדיין לופים', noGuards: 'אין עדיין שומרים',
+      offNote: 'כבוי – נשאר ב‑HomeKit והאוטומציות נשמרות, אבל לא עושה כלום.',
+      name: 'שם', namePh: 'למשל מזגן כל 2 דקות', nameMissing: 'צריך לתת שם – בלי שם הוא לא ייווצר.', nameDup: 'השם הזה כבר בשימוש – לכל אחד צריך שם משלו.',
+      mode: 'מצב', modeLoop: 'לופ', modeOnce: 'פעם אחת', modeSwitch: 'מתג',
+      modeLoopHelp: 'החיישן נדלק כל X זמן עד שמכבים את המתג.',
+      modeOnceHelp: 'ספירה לאחור: החיישן נדלק פעם אחת והמתג נכבה.',
+      modeSwitchHelp: 'רק מתג, בלי חיישן ובלי תזמון.',
+      switchType: 'סוג מתג', tSwitch: 'מתג', tOutlet: 'שקע', tLight: 'נורה',
+      sensorType: 'סוג חיישן', sContact: 'מגע (דלת/חלון)', sMotion: 'תנועה', sOccupancy: 'נוכחות', sLeak: 'נזילה (התראה קריטית)',
+      every: 'כל', countdown: 'ספירה לאחור', seconds: 'שניות', minutes: 'דקות', hours: 'שעות',
+      pulse: 'החיישן דולק', pulseUnit: 'שנ׳',
+      start: 'פעם ראשונה', startNow: 'מיד', startAfter: 'אחרי הזמן',
+      more: 'אפשרויות נוספות', autoOff: 'כיבוי המתג אחרי', autoOffUnit: 'דק׳', autoOffHelp: '0 = אף פעם',
+      remember: 'לזכור אחרי הפעלה מחדש', rememberHelp: 'שומר את המצב כש‑Homebridge עולה מחדש.',
+      debug: 'לוג לכל הפעלה', switchName: 'שם המתג', sensorName: 'שם החיישן', optional: 'לא חובה',
+      condition: 'מתג תנאי', conditionPh: 'מזגן', inputs: 'חלונות ודלתות', addInput: 'הוספת חלון / דלת', inputPh: 'חלון סלון',
+      after: 'אחרי', outSensor: 'חיישן יציאה',
+      remove: 'מחיקה', removeSure: 'לחיצה נוספת למחיקה',
+      sumLoop: 'כל {n} {u}', sumOnce: 'פעם אחת, אחרי {n} {u}', sumSwitch: 'מתג רגיל', sumGuard: '{w} חלונות · אחרי {n} {u}', off: 'כבוי',
+    },
+    ar: {
+      language: 'اللغة', languageFoot: 'تتغير شاشة الإعدادات فقط. تعمل الإضافة بالطريقة نفسها بكل اللغات.',
+      loops: 'الحلقات والمؤقتات', loopsFoot: 'مفتاح يشغّل مستشعرًا كل فترة X، أو مرة واحدة بعد عدّ تنازلي، أو مفتاح عادي.',
+      guards: 'حارس النوافذ', guardsFoot: 'المكيّف يعمل + نافذة واحدة على الأقل مفتوحة طوال المدة المختارة ← يعمل المستشعر مرة واحدة. أُغلقت كل النوافذ أو أُطفئ المكيّف ← يُلغى العدّ.',
+      addLoop: 'إضافة حلقة', addGuard: 'إضافة حارس', noLoops: 'لا توجد حلقات بعد', noGuards: 'لا يوجد حراس بعد',
+      offNote: 'متوقف – يبقى في HomeKit وتُحفظ الأتمتة، لكنه لا يفعل شيئًا.',
+      name: 'الاسم', namePh: 'مثلًا: المكيّف كل دقيقتين', nameMissing: 'أعطه اسمًا – بدون اسم يتم تخطيه.', nameDup: 'هذا الاسم مستخدم – يحتاج كل عنصر اسمًا خاصًا.',
+      mode: 'الوضع', modeLoop: 'حلقة', modeOnce: 'مرة واحدة', modeSwitch: 'مفتاح',
+      modeLoopHelp: 'يعمل المستشعر كل فترة X حتى يُطفأ المفتاح.',
+      modeOnceHelp: 'عدّ تنازلي: يعمل المستشعر مرة واحدة ثم يُطفأ المفتاح.',
+      modeSwitchHelp: 'مفتاح فقط، بدون مستشعر وبدون توقيت.',
+      switchType: 'نوع المفتاح', tSwitch: 'مفتاح', tOutlet: 'مقبس', tLight: 'مصباح',
+      sensorType: 'نوع المستشعر', sContact: 'تلامس (باب/نافذة)', sMotion: 'حركة', sOccupancy: 'تواجد', sLeak: 'تسرّب (تنبيه حرج)',
+      every: 'كل', countdown: 'عدّ تنازلي', seconds: 'ثوانٍ', minutes: 'دقائق', hours: 'ساعات',
+      pulse: 'مدة عمل المستشعر', pulseUnit: 'ث',
+      start: 'المرة الأولى', startNow: 'فورًا', startAfter: 'بعد المدة',
+      more: 'خيارات إضافية', autoOff: 'إطفاء المفتاح بعد', autoOffUnit: 'د', autoOffHelp: '0 = أبدًا',
+      remember: 'التذكّر بعد إعادة التشغيل', rememberHelp: 'يحتفظ بالحالة عند إعادة تشغيل Homebridge.',
+      debug: 'سجل لكل تشغيل', switchName: 'اسم المفتاح', sensorName: 'اسم المستشعر', optional: 'اختياري',
+      condition: 'مفتاح الشرط', conditionPh: 'المكيّف', inputs: 'النوافذ والأبواب', addInput: 'إضافة نافذة / باب', inputPh: 'نافذة الصالون',
+      after: 'بعد', outSensor: 'مستشعر الإخراج',
+      remove: 'حذف', removeSure: 'اضغط مرة أخرى للحذف',
+      sumLoop: 'كل {n} {u}', sumOnce: 'مرة واحدة، بعد {n} {u}', sumSwitch: 'مفتاح عادي', sumGuard: '{w} نوافذ · بعد {n} {u}', off: 'متوقف',
+    },
+    fr: {
+      language: 'Langue', languageFoot: 'Seul l’écran des réglages change. Le plugin fonctionne de la même façon dans toutes les langues.',
+      loops: 'Boucles et minuteurs', loopsFoot: 'Un interrupteur qui active un capteur toutes les X minutes, une seule fois après un compte à rebours, ou un simple interrupteur.',
+      guards: 'Gardiens de fenêtres', guardsFoot: 'Clim allumée + au moins une fenêtre ouverte pendant la durée choisie → le capteur s’active une fois. Toutes les fenêtres fermées ou clim éteinte → le compte à rebours est annulé.',
+      addLoop: 'Ajouter une boucle', addGuard: 'Ajouter un gardien', noLoops: 'Aucune boucle', noGuards: 'Aucun gardien',
+      offNote: 'Désactivé – reste dans HomeKit, les automatisations sont conservées, mais ne fait rien.',
+      name: 'Nom', namePh: 'ex. Clim toutes les 2 minutes', nameMissing: 'Donnez-lui un nom – sans nom, il est ignoré.', nameDup: 'Ce nom est déjà utilisé – chacun doit avoir son propre nom.',
+      mode: 'Mode', modeLoop: 'Boucle', modeOnce: 'Une fois', modeSwitch: 'Interrupteur',
+      modeLoopHelp: 'Le capteur s’active toutes les X minutes jusqu’à ce que l’interrupteur soit éteint.',
+      modeOnceHelp: 'Compte à rebours : le capteur s’active une fois et l’interrupteur s’éteint.',
+      modeSwitchHelp: 'Seulement un interrupteur, sans capteur ni minuterie.',
+      switchType: 'Type d’interrupteur', tSwitch: 'Interrupteur', tOutlet: 'Prise', tLight: 'Ampoule',
+      sensorType: 'Type de capteur', sContact: 'Contact (porte/fenêtre)', sMotion: 'Mouvement', sOccupancy: 'Présence', sLeak: 'Fuite (alerte critique)',
+      every: 'Toutes les', countdown: 'Compte à rebours', seconds: 'secondes', minutes: 'minutes', hours: 'heures',
+      pulse: 'Capteur actif pendant', pulseUnit: 's',
+      start: 'Première fois', startNow: 'Tout de suite', startAfter: 'Après la durée',
+      more: 'Plus d’options', autoOff: 'Éteindre l’interrupteur après', autoOffUnit: 'min', autoOffHelp: '0 = jamais',
+      remember: 'Mémoriser après redémarrage', rememberHelp: 'Garde l’état quand Homebridge redémarre.',
+      debug: 'Journal à chaque impulsion', switchName: 'Nom de l’interrupteur', sensorName: 'Nom du capteur', optional: 'facultatif',
+      condition: 'Interrupteur de condition', conditionPh: 'Clim', inputs: 'Fenêtres et portes', addInput: 'Ajouter fenêtre / porte', inputPh: 'Fenêtre du salon',
+      after: 'Après', outSensor: 'Capteur de sortie',
+      remove: 'Supprimer', removeSure: 'Touchez encore pour supprimer',
+      sumLoop: 'Toutes les {n} {u}', sumOnce: 'Une fois, après {n} {u}', sumSwitch: 'Simple interrupteur', sumGuard: '{w} fenêtres · après {n} {u}', off: 'Désactivé',
+    },
+    de: {
+      language: 'Sprache', languageFoot: 'Nur die Einstellungen ändern sich. Das Plugin funktioniert in jeder Sprache gleich.',
+      loops: 'Schleifen & Timer', loopsFoot: 'Ein Schalter, der alle X Minuten einen Sensor auslöst, einmal nach einem Countdown, oder ein einfacher Schalter.',
+      guards: 'Fensterwächter', guardsFoot: 'Klimaanlage an + mindestens ein Fenster für die gewählte Zeit offen → der Sensor löst einmal aus. Alle Fenster zu oder Klima aus → der Countdown wird abgebrochen.',
+      addLoop: 'Schleife hinzufügen', addGuard: 'Wächter hinzufügen', noLoops: 'Noch keine Schleifen', noGuards: 'Noch keine Wächter',
+      offNote: 'Aus – bleibt in HomeKit, Automationen bleiben erhalten, tut aber nichts.',
+      name: 'Name', namePh: 'z. B. Klima alle 2 Minuten', nameMissing: 'Gib einen Namen ein – ohne Namen wird es übersprungen.', nameDup: 'Dieser Name ist schon vergeben – jeder braucht einen eigenen Namen.',
+      mode: 'Modus', modeLoop: 'Schleife', modeOnce: 'Einmal', modeSwitch: 'Schalter',
+      modeLoopHelp: 'Der Sensor löst alle X Minuten aus, bis der Schalter ausgeschaltet wird.',
+      modeOnceHelp: 'Countdown: Der Sensor löst einmal aus und der Schalter geht aus.',
+      modeSwitchHelp: 'Nur ein Schalter, ohne Sensor und ohne Zeitsteuerung.',
+      switchType: 'Schaltertyp', tSwitch: 'Schalter', tOutlet: 'Steckdose', tLight: 'Lampe',
+      sensorType: 'Sensortyp', sContact: 'Kontakt (Tür/Fenster)', sMotion: 'Bewegung', sOccupancy: 'Anwesenheit', sLeak: 'Leck (kritische Meldung)',
+      every: 'Alle', countdown: 'Countdown', seconds: 'Sekunden', minutes: 'Minuten', hours: 'Stunden',
+      pulse: 'Sensor bleibt an', pulseUnit: 's',
+      start: 'Erstes Mal', startNow: 'Sofort', startAfter: 'Nach der Zeit',
+      more: 'Weitere Optionen', autoOff: 'Schalter ausschalten nach', autoOffUnit: 'Min', autoOffHelp: '0 = nie',
+      remember: 'Nach Neustart merken', rememberHelp: 'Behält den Zustand, wenn Homebridge neu startet.',
+      debug: 'Jeden Impuls protokollieren', switchName: 'Name des Schalters', sensorName: 'Name des Sensors', optional: 'optional',
+      condition: 'Bedingungsschalter', conditionPh: 'Klima', inputs: 'Fenster & Türen', addInput: 'Fenster / Tür hinzufügen', inputPh: 'Wohnzimmerfenster',
+      after: 'Nach', outSensor: 'Ausgangssensor',
+      remove: 'Löschen', removeSure: 'Zum Löschen erneut tippen',
+      sumLoop: 'Alle {n} {u}', sumOnce: 'Einmal, nach {n} {u}', sumSwitch: 'Einfacher Schalter', sumGuard: '{w} Fenster · nach {n} {u}', off: 'Aus',
+    },
+    es: {
+      language: 'Idioma', languageFoot: 'Solo cambia la pantalla de ajustes. El plugin funciona igual en todos los idiomas.',
+      loops: 'Bucles y temporizadores', loopsFoot: 'Un interruptor que activa un sensor cada X tiempo, una vez tras una cuenta atrás, o un interruptor simple.',
+      guards: 'Guardianes de ventanas', guardsFoot: 'Aire encendido + al menos una ventana abierta durante el tiempo elegido → el sensor se activa una vez. Todas las ventanas cerradas o aire apagado → se cancela la cuenta atrás.',
+      addLoop: 'Añadir bucle', addGuard: 'Añadir guardián', noLoops: 'Aún no hay bucles', noGuards: 'Aún no hay guardianes',
+      offNote: 'Apagado – sigue en HomeKit y las automatizaciones se mantienen, pero no hace nada.',
+      name: 'Nombre', namePh: 'p. ej. Aire cada 2 minutos', nameMissing: 'Ponle un nombre – sin nombre se omite.', nameDup: 'Este nombre ya se usa – cada uno necesita su propio nombre.',
+      mode: 'Modo', modeLoop: 'Bucle', modeOnce: 'Una vez', modeSwitch: 'Interruptor',
+      modeLoopHelp: 'El sensor se activa cada X tiempo hasta que se apaga el interruptor.',
+      modeOnceHelp: 'Cuenta atrás: el sensor se activa una vez y el interruptor se apaga.',
+      modeSwitchHelp: 'Solo un interruptor, sin sensor ni temporización.',
+      switchType: 'Tipo de interruptor', tSwitch: 'Interruptor', tOutlet: 'Enchufe', tLight: 'Bombilla',
+      sensorType: 'Tipo de sensor', sContact: 'Contacto (puerta/ventana)', sMotion: 'Movimiento', sOccupancy: 'Presencia', sLeak: 'Fuga (alerta crítica)',
+      every: 'Cada', countdown: 'Cuenta atrás', seconds: 'segundos', minutes: 'minutos', hours: 'horas',
+      pulse: 'Sensor activo durante', pulseUnit: 's',
+      start: 'Primera vez', startNow: 'Enseguida', startAfter: 'Tras el tiempo',
+      more: 'Más opciones', autoOff: 'Apagar el interruptor tras', autoOffUnit: 'min', autoOffHelp: '0 = nunca',
+      remember: 'Recordar tras reiniciar', rememberHelp: 'Mantiene el estado cuando Homebridge se reinicia.',
+      debug: 'Registrar cada pulso', switchName: 'Nombre del interruptor', sensorName: 'Nombre del sensor', optional: 'opcional',
+      condition: 'Interruptor de condición', conditionPh: 'Aire', inputs: 'Ventanas y puertas', addInput: 'Añadir ventana / puerta', inputPh: 'Ventana del salón',
+      after: 'Tras', outSensor: 'Sensor de salida',
+      remove: 'Eliminar', removeSure: 'Toca otra vez para eliminar',
+      sumLoop: 'Cada {n} {u}', sumOnce: 'Una vez, tras {n} {u}', sumSwitch: 'Interruptor simple', sumGuard: '{w} ventanas · tras {n} {u}', off: 'Apagado',
+    },
+    pt: {
+      language: 'Idioma', languageFoot: 'Só a tela de ajustes muda. O plugin funciona igual em todos os idiomas.',
+      loops: 'Loops e temporizadores', loopsFoot: 'Um interruptor que aciona um sensor a cada X tempo, uma vez após uma contagem regressiva, ou um interruptor simples.',
+      guards: 'Guardas de janelas', guardsFoot: 'Ar ligado + pelo menos uma janela aberta pelo tempo escolhido → o sensor aciona uma vez. Todas as janelas fechadas ou ar desligado → a contagem é cancelada.',
+      addLoop: 'Adicionar loop', addGuard: 'Adicionar guarda', noLoops: 'Nenhum loop ainda', noGuards: 'Nenhuma guarda ainda',
+      offNote: 'Desligado – continua no HomeKit e as automações são mantidas, mas não faz nada.',
+      name: 'Nome', namePh: 'ex. Ar a cada 2 minutos', nameMissing: 'Dê um nome – sem nome ele é ignorado.', nameDup: 'Este nome já está em uso – cada um precisa de um nome próprio.',
+      mode: 'Modo', modeLoop: 'Loop', modeOnce: 'Uma vez', modeSwitch: 'Interruptor',
+      modeLoopHelp: 'O sensor aciona a cada X tempo até o interruptor ser desligado.',
+      modeOnceHelp: 'Contagem regressiva: o sensor aciona uma vez e o interruptor desliga.',
+      modeSwitchHelp: 'Só um interruptor, sem sensor e sem tempo.',
+      switchType: 'Tipo de interruptor', tSwitch: 'Interruptor', tOutlet: 'Tomada', tLight: 'Lâmpada',
+      sensorType: 'Tipo de sensor', sContact: 'Contato (porta/janela)', sMotion: 'Movimento', sOccupancy: 'Presença', sLeak: 'Vazamento (alerta crítico)',
+      every: 'A cada', countdown: 'Contagem regressiva', seconds: 'segundos', minutes: 'minutos', hours: 'horas',
+      pulse: 'Sensor fica ligado', pulseUnit: 's',
+      start: 'Primeira vez', startNow: 'Na hora', startAfter: 'Após o tempo',
+      more: 'Mais opções', autoOff: 'Desligar o interruptor após', autoOffUnit: 'min', autoOffHelp: '0 = nunca',
+      remember: 'Lembrar após reiniciar', rememberHelp: 'Mantém o estado quando o Homebridge reinicia.',
+      debug: 'Registrar cada pulso', switchName: 'Nome do interruptor', sensorName: 'Nome do sensor', optional: 'opcional',
+      condition: 'Interruptor de condição', conditionPh: 'Ar', inputs: 'Janelas e portas', addInput: 'Adicionar janela / porta', inputPh: 'Janela da sala',
+      after: 'Após', outSensor: 'Sensor de saída',
+      remove: 'Excluir', removeSure: 'Toque de novo para excluir',
+      sumLoop: 'A cada {n} {u}', sumOnce: 'Uma vez, após {n} {u}', sumSwitch: 'Interruptor simples', sumGuard: '{w} janelas · após {n} {u}', off: 'Desligado',
+    },
+    ru: {
+      language: 'Язык', languageFoot: 'Меняется только экран настроек. Плагин работает одинаково на любом языке.',
+      loops: 'Циклы и таймеры', loopsFoot: 'Выключатель, который включает датчик каждые X времени, один раз после обратного отсчёта, или обычный выключатель.',
+      guards: 'Охрана окон', guardsFoot: 'Кондиционер включён + хотя бы одно окно открыто в течение заданного времени → датчик срабатывает один раз. Все окна закрыты или кондиционер выключен → отсчёт отменяется.',
+      addLoop: 'Добавить цикл', addGuard: 'Добавить охрану', noLoops: 'Циклов пока нет', noGuards: 'Охраны пока нет',
+      offNote: 'Выключено – остаётся в HomeKit, автоматизации сохраняются, но ничего не делает.',
+      name: 'Название', namePh: 'напр. Кондиционер каждые 2 минуты', nameMissing: 'Дайте название – без названия пропускается.', nameDup: 'Это название уже занято – у каждого должно быть своё.',
+      mode: 'Режим', modeLoop: 'Цикл', modeOnce: 'Один раз', modeSwitch: 'Выключатель',
+      modeLoopHelp: 'Датчик срабатывает каждые X времени, пока выключатель не выключат.',
+      modeOnceHelp: 'Обратный отсчёт: датчик срабатывает один раз, и выключатель выключается.',
+      modeSwitchHelp: 'Только выключатель, без датчика и без таймера.',
+      switchType: 'Тип выключателя', tSwitch: 'Выключатель', tOutlet: 'Розетка', tLight: 'Лампа',
+      sensorType: 'Тип датчика', sContact: 'Контакт (дверь/окно)', sMotion: 'Движение', sOccupancy: 'Присутствие', sLeak: 'Протечка (критическое)',
+      every: 'Каждые', countdown: 'Отсчёт', seconds: 'секунд', minutes: 'минут', hours: 'часов',
+      pulse: 'Датчик включён', pulseUnit: 'с',
+      start: 'Первый раз', startNow: 'Сразу', startAfter: 'Через время',
+      more: 'Дополнительно', autoOff: 'Выключить через', autoOffUnit: 'мин', autoOffHelp: '0 = никогда',
+      remember: 'Помнить после перезапуска', rememberHelp: 'Сохраняет состояние при перезапуске Homebridge.',
+      debug: 'Лог каждого срабатывания', switchName: 'Название выключателя', sensorName: 'Название датчика', optional: 'необязательно',
+      condition: 'Выключатель-условие', conditionPh: 'Кондиционер', inputs: 'Окна и двери', addInput: 'Добавить окно / дверь', inputPh: 'Окно в гостиной',
+      after: 'Через', outSensor: 'Выходной датчик',
+      remove: 'Удалить', removeSure: 'Нажмите ещё раз, чтобы удалить',
+      sumLoop: 'Каждые {n} {u}', sumOnce: 'Один раз, через {n} {u}', sumSwitch: 'Обычный выключатель', sumGuard: 'Окон: {w} · через {n} {u}', off: 'Выкл.',
+    },
+    uk: {
+      language: 'Мова', languageFoot: 'Змінюється лише екран налаштувань. Плагін працює однаково будь-якою мовою.',
+      loops: 'Цикли й таймери', loopsFoot: 'Вимикач, що вмикає датчик кожні X часу, один раз після зворотного відліку, або звичайний вимикач.',
+      guards: 'Охорона вікон', guardsFoot: 'Кондиціонер увімкнено + хоча б одне вікно відчинене протягом обраного часу → датчик спрацьовує один раз. Усі вікна зачинені або кондиціонер вимкнено → відлік скасовується.',
+      addLoop: 'Додати цикл', addGuard: 'Додати охорону', noLoops: 'Циклів ще немає', noGuards: 'Охорони ще немає',
+      offNote: 'Вимкнено – лишається в HomeKit, автоматизації зберігаються, але нічого не робить.',
+      name: 'Назва', namePh: 'напр. Кондиціонер кожні 2 хвилини', nameMissing: 'Дайте назву – без назви пропускається.', nameDup: 'Ця назва вже зайнята – кожному потрібна своя.',
+      mode: 'Режим', modeLoop: 'Цикл', modeOnce: 'Один раз', modeSwitch: 'Вимикач',
+      modeLoopHelp: 'Датчик спрацьовує кожні X часу, доки вимикач не вимкнуть.',
+      modeOnceHelp: 'Зворотний відлік: датчик спрацьовує один раз, і вимикач вимикається.',
+      modeSwitchHelp: 'Лише вимикач, без датчика й без таймера.',
+      switchType: 'Тип вимикача', tSwitch: 'Вимикач', tOutlet: 'Розетка', tLight: 'Лампа',
+      sensorType: 'Тип датчика', sContact: 'Контакт (двері/вікно)', sMotion: 'Рух', sOccupancy: 'Присутність', sLeak: 'Протікання (критичне)',
+      every: 'Кожні', countdown: 'Відлік', seconds: 'секунд', minutes: 'хвилин', hours: 'годин',
+      pulse: 'Датчик увімкнено', pulseUnit: 'с',
+      start: 'Перший раз', startNow: 'Одразу', startAfter: 'Через час',
+      more: 'Додатково', autoOff: 'Вимкнути через', autoOffUnit: 'хв', autoOffHelp: '0 = ніколи',
+      remember: 'Пам’ятати після перезапуску', rememberHelp: 'Зберігає стан під час перезапуску Homebridge.',
+      debug: 'Лог кожного спрацювання', switchName: 'Назва вимикача', sensorName: 'Назва датчика', optional: 'необов’язково',
+      condition: 'Вимикач-умова', conditionPh: 'Кондиціонер', inputs: 'Вікна й двері', addInput: 'Додати вікно / двері', inputPh: 'Вікно у вітальні',
+      after: 'Через', outSensor: 'Вихідний датчик',
+      remove: 'Видалити', removeSure: 'Натисніть ще раз, щоб видалити',
+      sumLoop: 'Кожні {n} {u}', sumOnce: 'Один раз, через {n} {u}', sumSwitch: 'Звичайний вимикач', sumGuard: 'Вікон: {w} · через {n} {u}', off: 'Вимк.',
+    },
+    el: {
+      language: 'Γλώσσα', languageFoot: 'Αλλάζει μόνο η οθόνη ρυθμίσεων. Το πρόσθετο λειτουργεί το ίδιο σε κάθε γλώσσα.',
+      loops: 'Βρόχοι και χρονόμετρα', loopsFoot: 'Ένας διακόπτης που ενεργοποιεί έναν αισθητήρα κάθε X χρόνο, μία φορά μετά από αντίστροφη μέτρηση, ή ένας απλός διακόπτης.',
+      guards: 'Φύλακες παραθύρων', guardsFoot: 'Κλιματιστικό αναμμένο + τουλάχιστον ένα παράθυρο ανοιχτό για τον χρόνο που επιλέξατε → ο αισθητήρας ενεργοποιείται μία φορά. Όλα τα παράθυρα κλειστά ή κλιματιστικό σβηστό → η μέτρηση ακυρώνεται.',
+      addLoop: 'Προσθήκη βρόχου', addGuard: 'Προσθήκη φύλακα', noLoops: 'Δεν υπάρχουν βρόχοι', noGuards: 'Δεν υπάρχουν φύλακες',
+      offNote: 'Ανενεργό – μένει στο HomeKit και οι αυτοματισμοί διατηρούνται, αλλά δεν κάνει τίποτα.',
+      name: 'Όνομα', namePh: 'π.χ. Κλιματιστικό κάθε 2 λεπτά', nameMissing: 'Δώστε όνομα – χωρίς όνομα παραλείπεται.', nameDup: 'Αυτό το όνομα υπάρχει ήδη – το καθένα χρειάζεται δικό του όνομα.',
+      mode: 'Λειτουργία', modeLoop: 'Βρόχος', modeOnce: 'Μία φορά', modeSwitch: 'Διακόπτης',
+      modeLoopHelp: 'Ο αισθητήρας ενεργοποιείται κάθε X χρόνο μέχρι να σβήσει ο διακόπτης.',
+      modeOnceHelp: 'Αντίστροφη μέτρηση: ο αισθητήρας ενεργοποιείται μία φορά και ο διακόπτης σβήνει.',
+      modeSwitchHelp: 'Μόνο διακόπτης, χωρίς αισθητήρα και χωρίς χρονισμό.',
+      switchType: 'Τύπος διακόπτη', tSwitch: 'Διακόπτης', tOutlet: 'Πρίζα', tLight: 'Λάμπα',
+      sensorType: 'Τύπος αισθητήρα', sContact: 'Επαφή (πόρτα/παράθυρο)', sMotion: 'Κίνηση', sOccupancy: 'Παρουσία', sLeak: 'Διαρροή (κρίσιμη ειδοποίηση)',
+      every: 'Κάθε', countdown: 'Αντίστροφη μέτρηση', seconds: 'δευτερόλεπτα', minutes: 'λεπτά', hours: 'ώρες',
+      pulse: 'Ο αισθητήρας μένει ενεργός', pulseUnit: 'δ',
+      start: 'Πρώτη φορά', startNow: 'Αμέσως', startAfter: 'Μετά τον χρόνο',
+      more: 'Περισσότερες επιλογές', autoOff: 'Σβήσιμο διακόπτη μετά από', autoOffUnit: 'λεπ.', autoOffHelp: '0 = ποτέ',
+      remember: 'Μνήμη μετά την επανεκκίνηση', rememberHelp: 'Κρατά την κατάσταση όταν το Homebridge επανεκκινεί.',
+      debug: 'Καταγραφή κάθε παλμού', switchName: 'Όνομα διακόπτη', sensorName: 'Όνομα αισθητήρα', optional: 'προαιρετικό',
+      condition: 'Διακόπτης συνθήκης', conditionPh: 'Κλιματιστικό', inputs: 'Παράθυρα και πόρτες', addInput: 'Προσθήκη παραθύρου / πόρτας', inputPh: 'Παράθυρο σαλονιού',
+      after: 'Μετά από', outSensor: 'Αισθητήρας εξόδου',
+      remove: 'Διαγραφή', removeSure: 'Πατήστε ξανά για διαγραφή',
+      sumLoop: 'Κάθε {n} {u}', sumOnce: 'Μία φορά, μετά από {n} {u}', sumSwitch: 'Απλός διακόπτης', sumGuard: '{w} παράθυρα · μετά από {n} {u}', off: 'Ανενεργό',
+    },
+    ka: {
+      language: 'ენა', languageFoot: 'იცვლება მხოლოდ პარამეტრების ეკრანი. დანამატი ყველა ენაზე ერთნაირად მუშაობს.',
+      loops: 'ციკლები და ტაიმერები', loopsFoot: 'ჩამრთველი, რომელიც სენსორს ყოველ X დროში რთავს, ერთხელ — უკუთვლის შემდეგ, ან ჩვეულებრივი ჩამრთველი.',
+      guards: 'ფანჯრების მცველი', guardsFoot: 'კონდიციონერი ჩართულია + მინიმუმ ერთი ფანჯარა ღიაა არჩეული დროის განმავლობაში → სენსორი ერთხელ ირთვება. ყველა ფანჯარა დაიხურა ან კონდიციონერი გამოირთო → თვლა უქმდება.',
+      addLoop: 'ციკლის დამატება', addGuard: 'მცველის დამატება', noLoops: 'ციკლები ჯერ არ არის', noGuards: 'მცველები ჯერ არ არის',
+      offNote: 'გამორთულია – რჩება HomeKit-ში და ავტომატიზაციები ინახება, მაგრამ არაფერს აკეთებს.',
+      name: 'სახელი', namePh: 'მაგ. კონდიციონერი ყოველ 2 წუთში', nameMissing: 'მიეცით სახელი – სახელის გარეშე გამოტოვდება.', nameDup: 'ეს სახელი უკვე გამოყენებულია – თითოეულს საკუთარი სახელი სჭირდება.',
+      mode: 'რეჟიმი', modeLoop: 'ციკლი', modeOnce: 'ერთხელ', modeSwitch: 'ჩამრთველი',
+      modeLoopHelp: 'სენსორი ირთვება ყოველ X დროში, სანამ ჩამრთველს არ გამორთავთ.',
+      modeOnceHelp: 'უკუთვლა: სენსორი ერთხელ ირთვება და ჩამრთველი ითიშება.',
+      modeSwitchHelp: 'მხოლოდ ჩამრთველი, სენსორისა და დროის გარეშე.',
+      switchType: 'ჩამრთველის ტიპი', tSwitch: 'ჩამრთველი', tOutlet: 'როზეტი', tLight: 'ნათურა',
+      sensorType: 'სენსორის ტიპი', sContact: 'კონტაქტი (კარი/ფანჯარა)', sMotion: 'მოძრაობა', sOccupancy: 'ყოფნა', sLeak: 'გაჟონვა (კრიტიკული)',
+      every: 'ყოველ', countdown: 'უკუთვლა', seconds: 'წამი', minutes: 'წუთი', hours: 'საათი',
+      pulse: 'სენსორი ჩართულია', pulseUnit: 'წმ',
+      start: 'პირველად', startNow: 'მაშინვე', startAfter: 'დროის შემდეგ',
+      more: 'სხვა პარამეტრები', autoOff: 'ჩამრთველის გამორთვა', autoOffUnit: 'წთ', autoOffHelp: '0 = არასდროს',
+      remember: 'დამახსოვრება გადატვირთვის შემდეგ', rememberHelp: 'ინახავს მდგომარეობას Homebridge-ის გადატვირთვისას.',
+      debug: 'ჩანაწერი ყოველ ჩართვაზე', switchName: 'ჩამრთველის სახელი', sensorName: 'სენსორის სახელი', optional: 'არასავალდებულო',
+      condition: 'პირობის ჩამრთველი', conditionPh: 'კონდიციონერი', inputs: 'ფანჯრები და კარები', addInput: 'ფანჯრის / კარის დამატება', inputPh: 'მისაღების ფანჯარა',
+      after: 'შემდეგ', outSensor: 'გამომავალი სენსორი',
+      remove: 'წაშლა', removeSure: 'წასაშლელად კიდევ შეეხეთ',
+      sumLoop: 'ყოველ {n} {u}', sumOnce: 'ერთხელ, {n} {u}-ის შემდეგ', sumSwitch: 'ჩვეულებრივი ჩამრთველი', sumGuard: 'ფანჯრები: {w} · {n} {u}', off: 'გამორთული',
+    },
+    hi: {
+      language: 'भाषा', languageFoot: 'केवल सेटिंग स्क्रीन बदलती है। प्लगइन हर भाषा में एक जैसा काम करता है।',
+      loops: 'लूप और टाइमर', loopsFoot: 'एक स्विच जो हर X समय पर सेंसर चालू करता है, काउंटडाउन के बाद एक बार, या एक साधारण स्विच।',
+      guards: 'खिड़की गार्ड', guardsFoot: 'AC चालू + चुने गए समय तक कम से कम एक खिड़की खुली → सेंसर एक बार चालू होता है। सभी खिड़कियाँ बंद या AC बंद → काउंटडाउन रद्द।',
+      addLoop: 'लूप जोड़ें', addGuard: 'गार्ड जोड़ें', noLoops: 'अभी कोई लूप नहीं', noGuards: 'अभी कोई गार्ड नहीं',
+      offNote: 'बंद – HomeKit में रहता है और ऑटोमेशन बने रहते हैं, पर कुछ नहीं करता।',
+      name: 'नाम', namePh: 'जैसे हर 2 मिनट में AC', nameMissing: 'नाम दें – बिना नाम के इसे छोड़ दिया जाता है।', nameDup: 'यह नाम पहले से है – हर एक का अपना नाम होना चाहिए।',
+      mode: 'मोड', modeLoop: 'लूप', modeOnce: 'एक बार', modeSwitch: 'स्विच',
+      modeLoopHelp: 'स्विच बंद होने तक सेंसर हर X समय पर चालू होता है।',
+      modeOnceHelp: 'काउंटडाउन: सेंसर एक बार चालू होता है और स्विच बंद हो जाता है।',
+      modeSwitchHelp: 'केवल स्विच, बिना सेंसर और बिना टाइमिंग।',
+      switchType: 'स्विच का प्रकार', tSwitch: 'स्विच', tOutlet: 'सॉकेट', tLight: 'बल्ब',
+      sensorType: 'सेंसर का प्रकार', sContact: 'संपर्क (दरवाज़ा/खिड़की)', sMotion: 'गति', sOccupancy: 'उपस्थिति', sLeak: 'रिसाव (गंभीर अलर्ट)',
+      every: 'हर', countdown: 'काउंटडाउन', seconds: 'सेकंड', minutes: 'मिनट', hours: 'घंटे',
+      pulse: 'सेंसर चालू रहता है', pulseUnit: 'से',
+      start: 'पहली बार', startNow: 'तुरंत', startAfter: 'समय के बाद',
+      more: 'और विकल्प', autoOff: 'स्विच बंद करें', autoOffUnit: 'मि', autoOffHelp: '0 = कभी नहीं',
+      remember: 'रीस्टार्ट के बाद याद रखें', rememberHelp: 'Homebridge रीस्टार्ट होने पर स्थिति बनी रहती है।',
+      debug: 'हर पल्स का लॉग', switchName: 'स्विच का नाम', sensorName: 'सेंसर का नाम', optional: 'वैकल्पिक',
+      condition: 'शर्त स्विच', conditionPh: 'AC', inputs: 'खिड़कियाँ और दरवाज़े', addInput: 'खिड़की / दरवाज़ा जोड़ें', inputPh: 'लिविंग रूम की खिड़की',
+      after: 'बाद', outSensor: 'आउटपुट सेंसर',
+      remove: 'हटाएँ', removeSure: 'हटाने के लिए फिर टैप करें',
+      sumLoop: 'हर {n} {u}', sumOnce: 'एक बार, {n} {u} बाद', sumSwitch: 'साधारण स्विच', sumGuard: '{w} खिड़कियाँ · {n} {u} बाद', off: 'बंद',
+    },
+    zh: {
+      language: '语言', languageFoot: '只改变设置界面。插件在任何语言下工作方式都相同。',
+      loops: '循环与定时器', loopsFoot: '一个开关：每隔 X 时间触发传感器，或倒计时后触发一次，或只是普通开关。',
+      guards: '窗户守护', guardsFoot: '空调开启 + 至少一扇窗户在所选时间内一直打开 → 传感器触发一次。所有窗户关闭或空调关闭 → 取消倒计时。',
+      addLoop: '添加循环', addGuard: '添加守护', noLoops: '还没有循环', noGuards: '还没有守护',
+      offNote: '已关闭 – 仍保留在 HomeKit 中，自动化不受影响，但不执行任何操作。',
+      name: '名称', namePh: '例如 每 2 分钟提醒空调', nameMissing: '请填写名称 – 没有名称将被跳过。', nameDup: '此名称已被使用 – 每一项都需要自己的名称。',
+      mode: '模式', modeLoop: '循环', modeOnce: '一次', modeSwitch: '开关',
+      modeLoopHelp: '在关闭开关之前，传感器每隔 X 时间触发一次。',
+      modeOnceHelp: '倒计时：传感器触发一次，然后开关关闭。',
+      modeSwitchHelp: '只有开关，没有传感器，也没有定时。',
+      switchType: '开关类型', tSwitch: '开关', tOutlet: '插座', tLight: '灯泡',
+      sensorType: '传感器类型', sContact: '接触（门/窗）', sMotion: '运动', sOccupancy: '有人', sLeak: '漏水（紧急警报）',
+      every: '每隔', countdown: '倒计时', seconds: '秒', minutes: '分钟', hours: '小时',
+      pulse: '传感器保持开启', pulseUnit: '秒',
+      start: '第一次', startNow: '立即', startAfter: '到时间后',
+      more: '更多选项', autoOff: '自动关闭开关', autoOffUnit: '分钟', autoOffHelp: '0 = 从不',
+      remember: '重启后保持状态', rememberHelp: 'Homebridge 重启时保留状态。',
+      debug: '记录每次触发', switchName: '开关名称', sensorName: '传感器名称', optional: '可选',
+      condition: '条件开关', conditionPh: '空调', inputs: '窗户和门', addInput: '添加窗户 / 门', inputPh: '客厅窗户',
+      after: '之后', outSensor: '输出传感器',
+      remove: '删除', removeSure: '再点一次删除',
+      sumLoop: '每 {n} {u}', sumOnce: '一次，{n} {u}后', sumSwitch: '普通开关', sumGuard: '{w} 扇窗 · {n} {u}后', off: '已关闭',
+    },
+    ja: {
+      language: '言語', languageFoot: '変わるのは設定画面だけです。プラグインはどの言語でも同じように動作します。',
+      loops: 'ループとタイマー', loopsFoot: 'X 時間ごとにセンサーを作動させるスイッチ、カウントダウン後に 1 回だけ作動、または普通のスイッチ。',
+      guards: '窓ガード', guardsFoot: 'エアコンがオン + 選んだ時間ずっと窓が 1 つ以上開いている → センサーが 1 回作動。窓がすべて閉じるかエアコンがオフ → カウントダウンを取り消し。',
+      addLoop: 'ループを追加', addGuard: 'ガードを追加', noLoops: 'ループはまだありません', noGuards: 'ガードはまだありません',
+      offNote: 'オフ – HomeKit に残り、オートメーションも保持されますが、何もしません。',
+      name: '名前', namePh: '例：2分ごとのエアコン', nameMissing: '名前を付けてください – 名前がないとスキップされます。', nameDup: 'この名前は使用済みです – それぞれに別の名前が必要です。',
+      mode: 'モード', modeLoop: 'ループ', modeOnce: '1回', modeSwitch: 'スイッチ',
+      modeLoopHelp: 'スイッチをオフにするまで、X 時間ごとにセンサーが作動します。',
+      modeOnceHelp: 'カウントダウン：センサーが 1 回作動し、スイッチがオフになります。',
+      modeSwitchHelp: 'スイッチのみ。センサーもタイマーもありません。',
+      switchType: 'スイッチの種類', tSwitch: 'スイッチ', tOutlet: 'コンセント', tLight: '電球',
+      sensorType: 'センサーの種類', sContact: '接触（ドア/窓）', sMotion: '動き', sOccupancy: '在室', sLeak: '水漏れ（緊急通知）',
+      every: '間隔', countdown: 'カウントダウン', seconds: '秒', minutes: '分', hours: '時間',
+      pulse: 'センサーのオン時間', pulseUnit: '秒',
+      start: '初回', startNow: 'すぐに', startAfter: '時間後',
+      more: 'その他のオプション', autoOff: 'スイッチを自動オフ', autoOffUnit: '分', autoOffHelp: '0 = しない',
+      remember: '再起動後も保持', rememberHelp: 'Homebridge の再起動時に状態を保持します。',
+      debug: '作動ごとにログ', switchName: 'スイッチ名', sensorName: 'センサー名', optional: '任意',
+      condition: '条件スイッチ', conditionPh: 'エアコン', inputs: '窓とドア', addInput: '窓 / ドアを追加', inputPh: 'リビングの窓',
+      after: '経過後', outSensor: '出力センサー',
+      remove: '削除', removeSure: 'もう一度タップで削除',
+      sumLoop: '{n}{u}ごと', sumOnce: '1回、{n}{u}後', sumSwitch: '普通のスイッチ', sumGuard: '窓 {w} · {n}{u}後', off: 'オフ',
+    },
+  };
+
+  const PLATFORM = 'LoopSensor';
+  const app = document.getElementById('ls-app');
+  let cfg = { platform: PLATFORM, name: 'Loop Sensor', loops: [], guards: [] };
+  const open = new Set(); // which items are expanded (by object)
+  let armedDelete = null;
+
+  const lang = () => (T[cfg.language] ? cfg.language : 'en');
+  const t = (k) => (T[lang()][k] != null ? T[lang()][k] : T.en[k]);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? o[k] : ''));
+
+  // tiny DOM helper – text always goes in as text, never as HTML
+  function h(tag, props, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'style') el.style.cssText = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k in el && typeof v !== 'string') el[k] = v;
+      else el.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+    return el;
+  }
+
+  let saveTimer = null;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const out = JSON.parse(JSON.stringify(cfg));
+      // only the needed keys: an item that is on has no "enabled" key, exactly like before
+      for (const list of [out.loops, out.guards]) for (const it of list) if (it.enabled !== false) delete it.enabled;
+      if (out.language === 'en') delete out.language;
+      if (!out.guards.length) delete out.guards;
+      homebridge.updatePluginConfig([out]);
+    }, 250);
+  }
+  const change = (rerender) => { save(); if (rerender) render(); };
+
+  // ---------- building blocks ----------
+  function toggle(checked, onChange, label) {
+    return h('label', { class: 'ls-toggle', onclick: (e) => e.stopPropagation() },
+      h('input', { type: 'checkbox', role: 'switch', checked: !!checked, 'aria-label': label || '',
+        onchange: (e) => onChange(e.target.checked) }),
+      h('span'));
+  }
+  function row(label, value, help, cls) {
+    return h('div', { class: 'ls-row' + (cls ? ' ' + cls : '') },
+      h('div', { class: 'ls-label' }, label, help ? h('small', {}, help) : null),
+      value != null ? h('div', { class: 'ls-val' }, value) : null);
+  }
+  function text(obj, key, ph, required) {
+    return h('input', { type: 'text', value: obj[key] || '', placeholder: ph || '', required: !!required,
+      oninput: (e) => {
+        const v = e.target.value;
+        if (v.trim() || required) obj[key] = v; else delete obj[key];
+        // the name in the header follows as you type (no redraw, so the keyboard stays open)
+        const nameEl = key === 'name' && e.target.closest('.ls-card') && e.target.closest('.ls-card').querySelector('.ls-name');
+        if (nameEl) nameEl.textContent = v.trim() || '—';
+        save();
+      } });
+  }
+  function num(obj, key, def, min, max) {
+    return h('input', { type: 'number', inputmode: 'decimal', min: min, max: max, step: 'any',
+      value: obj[key] != null ? obj[key] : def,
+      oninput: (e) => { const v = Number(e.target.value); if (e.target.value !== '' && !isNaN(v)) { obj[key] = v; save(); } } });
+  }
+  function select(obj, key, def, options) {
+    const cur = obj[key] || def;
+    return h('select', { onchange: (e) => { obj[key] = e.target.value; change(true); } },
+      options.map(([v, label]) => h('option', { value: v, selected: v === cur }, label)));
+  }
+  function seg(obj, key, def, options) {
+    const cur = obj[key] || def;
+    return h('div', { class: 'ls-seg', role: 'radiogroup' },
+      options.map(([v, label]) => h('button', { type: 'button', class: v === cur ? 'on' : '', role: 'radio',
+        'aria-checked': v === cur ? 'true' : 'false', onclick: () => { obj[key] = v; change(true); } }, label)));
+  }
+  const units = () => [['seconds', t('seconds')], ['minutes', t('minutes')], ['hours', t('hours')]];
+  const unitWord = (u) => t(u || 'minutes');
+  function deleteButton(list, item) {
+    const sure = armedDelete === item;
+    return h('button', { type: 'button', class: 'ls-btn ls-del', style: 'border-radius:0;background:transparent',
+      onclick: () => {
+        if (!sure) { armedDelete = item; render(); return; }
+        list.splice(list.indexOf(item), 1); armedDelete = null; open.delete(item); change(true);
+      } }, sure ? t('removeSure') : t('remove'));
+  }
+  function nameProblem(list, item) {
+    const n = (item.name || '').trim();
+    if (!n) return t('nameMissing');
+    if (list.filter((x) => (x.name || '').trim() === n).length > 1) return t('nameDup');
+    return null;
+  }
+
+  // one item: header (icon, name, summary, toggle, ▾) + its settings
+  function card(item, icon, color, summary, body, list) {
+    const on = item.enabled !== false;
+    const isOpen = open.has(item);
+    const problem = nameProblem(list, item);
+    return h('div', { class: 'ls-card' + (isOpen ? ' open' : '') + (on ? '' : ' is-off') },
+      h('div', { class: 'ls-row ls-head', role: 'button', tabindex: '0', 'aria-expanded': isOpen ? 'true' : 'false',
+        onclick: () => { isOpen ? open.delete(item) : open.add(item); armedDelete = null; render(); },
+        onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } },
+        h('div', { class: 'ls-icon', style: 'background:' + color }, icon),
+        h('div', { class: 'ls-label' }, h('div', { class: 'ls-name' }, (item.name || '').trim() || '—'),
+          h('small', {}, on ? summary : t('off'))),
+        toggle(on, (v) => { if (v) delete item.enabled; else item.enabled = false; change(true); }, item.name),
+        h('div', { class: 'ls-chev', 'aria-hidden': 'true' }, '▾')),
+      problem ? h('div', { class: 'ls-warn' }, '⚠️ ' + problem) : null,
+      !on ? h('div', { class: 'ls-foot', style: 'margin:0 16px 10px' }, t('offNote')) : null,
+      isOpen ? h('div', { class: 'ls-body' }, body, deleteButton(list, item)) : null);
+  }
+
+  function loopCard(item) {
+    const mode = item.mode || 'loop';
+    const n = item.interval != null ? item.interval : 2;
+    const u = unitWord(item.intervalUnit);
+    const summary = mode === 'switch' ? t('sumSwitch') : fill(t(mode === 'once' ? 'sumOnce' : 'sumLoop'), { n, u });
+    const icon = mode === 'switch' ? '💡' : mode === 'once' ? '⏳' : '🔁';
+    const color = mode === 'switch' ? '#ff9f0a' : mode === 'once' ? '#5e5ce6' : '#30b0c7';
+    const timed = mode !== 'switch';
+    const moreOpen = open.has('more:' + cfg.loops.indexOf(item));
+    const body = [
+      row(t('name'), text(item, 'name', t('namePh'), true)),
+      h('div', { class: 'ls-row ls-wide' },
+        h('div', { class: 'ls-label' }, t('mode'),
+          h('small', {}, t(mode === 'once' ? 'modeOnceHelp' : mode === 'switch' ? 'modeSwitchHelp' : 'modeLoopHelp'))),
+        seg(item, 'mode', 'loop', [['loop', t('modeLoop')], ['once', t('modeOnce')], ['switch', t('modeSwitch')]])),
+      row(t('switchType'), select(item, 'switchType', 'switch', [['switch', t('tSwitch')], ['outlet', t('tOutlet')], ['lightbulb', t('tLight')]])),
+      timed ? row(t('sensorType'), select(item, 'sensorType', 'contact', [['contact', t('sContact')], ['motion', t('sMotion')], ['occupancy', t('sOccupancy')], ['leak', t('sLeak')]])) : null,
+      timed ? row(t(mode === 'once' ? 'countdown' : 'every'), [num(item, 'interval', 2, 1), select(item, 'intervalUnit', 'minutes', units())]) : null,
+      timed ? row(t('pulse'), [num(item, 'pulseSeconds', 2, 1, 60), h('span', { class: 'ls-pill' }, t('pulseUnit'))]) : null,
+      mode === 'loop' ? h('div', { class: 'ls-row ls-wide' }, h('div', { class: 'ls-label' }, t('start')),
+        seg(item, 'startMode', 'immediate', [['immediate', t('startNow')], ['afterInterval', t('startAfter')]])) : null,
+      h('div', { class: 'ls-row', role: 'button', tabindex: '0', style: 'cursor:pointer;color:var(--ls-blue)',
+        onclick: () => { const k = 'more:' + cfg.loops.indexOf(item); open.has(k) ? open.delete(k) : open.add(k); render(); } },
+        h('div', { class: 'ls-label' }, t('more')), h('div', { class: 'ls-chev', style: moreOpen ? 'transform:rotate(180deg)' : '' }, '▾')),
+      moreOpen ? [
+        mode === 'loop' ? row(t('autoOff'), [num(item, 'autoOffMinutes', 0, 0), h('span', { class: 'ls-pill' }, t('autoOffUnit'))], t('autoOffHelp')) : null,
+        row(t('remember'), toggle(item.rememberState !== false, (v) => { item.rememberState = v; change(false); }), t('rememberHelp')),
+        row(t('switchName'), text(item, 'switchName', t('optional'))),
+        timed ? row(t('sensorName'), text(item, 'sensorName', t('optional'))) : null,
+        row(t('debug'), toggle(!!item.debug, (v) => { item.debug = v; change(false); })),
+      ] : null,
+    ];
+    return card(item, icon, color, summary, body, cfg.loops);
+  }
+
+  function guardCard(item) {
+    item.inputs = Array.isArray(item.inputs) ? item.inputs : [];
+    const n = item.delay != null ? item.delay : 30;
+    const u = unitWord(item.delayUnit);
+    const summary = fill(t('sumGuard'), { w: item.inputs.filter((x) => String(x || '').trim()).length, n, u });
+    const moreOpen = open.has('gmore:' + cfg.guards.indexOf(item));
+    const body = [
+      row(t('name'), text(item, 'name', t('namePh'), true)),
+      row(t('condition'), text(item, 'conditionName', t('conditionPh'))),
+      row(t('after'), [num(item, 'delay', 30, 1), select(item, 'delayUnit', 'minutes', units())]),
+      h('div', { class: 'ls-row' }, h('div', { class: 'ls-label', style: 'font-weight:600' }, t('inputs'))),
+      item.inputs.map((v, i) => h('div', { class: 'ls-row' },
+        h('button', { type: 'button', class: 'ls-x', 'aria-label': t('remove'),
+          onclick: () => { item.inputs.splice(i, 1); change(true); } }, '−'),
+        h('input', { type: 'text', value: typeof v === 'string' ? v : (v && v.name) || '', placeholder: t('inputPh'),
+          style: 'text-align:start', oninput: (e) => { item.inputs[i] = e.target.value; save(); } }))),
+      h('div', { class: 'ls-row' }, h('button', { type: 'button', class: 'ls-link',
+        onclick: () => { item.inputs.push(''); change(true); } }, '＋ ' + t('addInput'))),
+      h('div', { class: 'ls-row', role: 'button', tabindex: '0', style: 'cursor:pointer;color:var(--ls-blue)',
+        onclick: () => { const k = 'gmore:' + cfg.guards.indexOf(item); open.has(k) ? open.delete(k) : open.add(k); render(); } },
+        h('div', { class: 'ls-label' }, t('more')), h('div', { class: 'ls-chev', style: moreOpen ? 'transform:rotate(180deg)' : '' }, '▾')),
+      moreOpen ? [
+        row(t('outSensor'), select(item, 'sensorType', 'contact', [['contact', t('sContact')], ['motion', t('sMotion')], ['occupancy', t('sOccupancy')], ['leak', t('sLeak')]])),
+        row(t('pulse'), [num(item, 'pulseSeconds', 2, 1, 60), h('span', { class: 'ls-pill' }, t('pulseUnit'))]),
+        row(t('sensorName'), text(item, 'sensorName', t('optional'))),
+        row(t('remember'), toggle(item.rememberState !== false, (v) => { item.rememberState = v; change(false); }), t('rememberHelp')),
+      ] : null,
+    ];
+    return card(item, '🛡️', '#34c759', summary, body, cfg.guards);
+  }
+
+  function render() {
+    const l = lang();
+    app.setAttribute('dir', RTL.includes(l) ? 'rtl' : 'ltr');
+    app.setAttribute('lang', l);
+    app.replaceChildren(...[
+      h('div', { class: 'ls-h' }, '🌐 ' + t('language')),
+      h('div', { class: 'ls-group' }, row(t('language'),
+        h('select', { 'aria-label': 'Language', onchange: (e) => { cfg.language = e.target.value; change(true); } },
+          LANGS.map(([code, flag, label]) => h('option', { value: code, selected: code === l }, flag + ' ' + label))))),
+      h('div', { class: 'ls-foot' }, t('languageFoot')),
+
+      h('div', { class: 'ls-h' }, t('loops')),
+      cfg.loops.length ? cfg.loops.map(loopCard) : h('div', { class: 'ls-group' }, row(h('span', { style: 'color:var(--ls-sub)' }, t('noLoops')))),
+      h('button', { type: 'button', class: 'ls-btn',
+        onclick: () => { const it = { name: '', mode: 'loop', interval: 2, intervalUnit: 'minutes' }; cfg.loops.push(it); open.add(it); change(true); } },
+        h('b', {}, '＋'), t('addLoop')),
+      h('div', { class: 'ls-foot' }, t('loopsFoot')),
+
+      h('div', { class: 'ls-h' }, t('guards')),
+      cfg.guards.length ? cfg.guards.map(guardCard) : h('div', { class: 'ls-group' }, row(h('span', { style: 'color:var(--ls-sub)' }, t('noGuards')))),
+      h('button', { type: 'button', class: 'ls-btn',
+        onclick: () => { const it = { name: '', conditionName: t('conditionPh'), delay: 30, delayUnit: 'minutes', inputs: [''] }; cfg.guards.push(it); open.add(it); change(true); } },
+        h('b', {}, '＋'), t('addGuard')),
+      h('div', { class: 'ls-foot', style: 'margin-bottom:10px' }, t('guardsFoot')),
+    ].flat(Infinity).filter(Boolean));
+  }
+
+  (async () => {
+    try {
+      const list = await homebridge.getPluginConfig();
+      const found = (list || []).find((x) => x && x.platform === PLATFORM) || (list || [])[0];
+      if (found) cfg = Object.assign({ platform: PLATFORM, name: 'Loop Sensor' }, found);
+      cfg.loops = Array.isArray(cfg.loops) ? cfg.loops : [];
+      cfg.guards = Array.isArray(cfg.guards) ? cfg.guards : [];
+      if (!found) save(); // first time: the platform block is created, so Save works right away
+    } catch (e) {
+      console.error(e);
+    }
+    render();
+  })();
+})();
 </script>

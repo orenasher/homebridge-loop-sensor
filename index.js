@@ -104,6 +104,8 @@ class Loop {
     this.accessory = accessory;
     this.name = cfg.name;
     this.debug = !!cfg.debug;
+    // Turned off in the settings: the accessory stays in HomeKit (so automations are kept), but does nothing
+    this.enabled = cfg.enabled !== false;
 
     const unit = UNIT_MS[cfg.intervalUnit] ? cfg.intervalUnit : 'minutes';
     const interval = Number(cfg.interval) > 0 ? Number(cfg.interval) : 2;
@@ -158,6 +160,11 @@ class Loop {
     this.pulseTimer = null;
     this.autoOffTimer = null;
 
+    if (!this.enabled) {
+      accessory.context.on = false;
+      delete accessory.context.endAt;
+      this.log.info(`${this.name}: turned off in the settings (stays in HomeKit, does nothing)`);
+    }
     const wasOn = this.remember && accessory.context.on === true;
     this.onChar.updateValue(false);
     if (wasOn) this.start(true);
@@ -174,6 +181,12 @@ class Loop {
 
   start(restoring = false) {
     if (this.running) return;
+    if (!this.enabled) {
+      // HomeKit shows it on for a moment, then it goes back off
+      setTimeout(() => this.onChar.updateValue(false), 300);
+      if (this.debug) this.log.info(`${this.name}: ignored, turned off in the settings`);
+      return;
+    }
     this.running = true;
     this.accessory.context.on = true;
     this.onChar.updateValue(true);
@@ -265,6 +278,8 @@ class Guard {
     this.C = C;
     this.accessory = accessory;
     this.name = cfg.name;
+    this.enabled = cfg.enabled !== false;
+    if (!this.enabled) this.log.info(`${this.name}: turned off in the settings (stays in HomeKit, never fires)`);
 
     const unit = UNIT_MS[cfg.delayUnit] ? cfg.delayUnit : 'minutes';
     const delay = Number(cfg.delay) > 0 ? Number(cfg.delay) : 30;
@@ -329,6 +344,7 @@ class Guard {
   }
 
   armed() {
+    if (!this.enabled) return false;
     const st = this.accessory.context.states;
     return !!st.cond && Object.keys(st).some((k) => k.startsWith('in:') && st[k]);
   }

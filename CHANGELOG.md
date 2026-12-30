@@ -1,5 +1,12 @@
 # Changelog · מה חדש
 
+## 1.4.0
+
+- ⚙️ **A new settings screen, like iPhone Settings** – every loop and guard is a card with an **on/off toggle** and a **▾** arrow that opens its settings. Mode, start and units are segmented buttons, and the extra options sit under "More options". A loop that is turned off stays in HomeKit and keeps your automations, but does nothing until you turn it back on. Everything you had keeps working as before.
+- 🌐 **The settings screen in 14 languages** – choose at the top: English (default), Hebrew, Arabic, French, German, Spanish, Portuguese, Russian, Ukrainian, Greek, Georgian, Hindi, Chinese or Japanese. Only the settings screen changes.
+- ⚙️ **מסך הגדרות חדש, כמו ההגדרות באייפון** – כל לופ ושומר הוא כרטיס עם **מתג הפעלה/כיבוי** וחץ **▾** שפותח את ההגדרות שלו. המצב, ההתחלה והיחידות הם כפתורי בחירה, והאפשרויות הנוספות נמצאות תחת "אפשרויות נוספות". לופ כבוי נשאר ב‑HomeKit והאוטומציות שלו נשמרות, אבל הוא לא עושה כלום עד שמדליקים אותו שוב. כל מה שהיה לך ממשיך לעבוד כמו קודם.
+- 🌐 **מסך ההגדרות ב‑14 שפות** – בוחרים למעלה: אנגלית (ברירת המחדל), עברית, ערבית, צרפתית, גרמנית, ספרדית, פורטוגזית, רוסית, אוקראינית, יוונית, גאורגית, הינדית, סינית או יפנית. רק מסך ההגדרות משתנה.
+
 ## 1.3.8
 
 - 📢 **A bigger WhatsApp channel banner** – the **Apple Home Israel WhatsApp channel** is now big at the very top of the settings screen and the guide, and every link has its network's own logo: WhatsApp, Facebook, Telegram, Instagram and TikTok. Nothing changes in how the plugin works.

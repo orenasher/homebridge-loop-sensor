@@ -285,3 +285,31 @@ test('switch mode: plain dummy switch, no sensor, no timers, remembers state', (
   assert.strictEqual(again.platform.loops[0].onChar.getter(), false);
   mock.timers.reset();
 });
+
+test('enabled: false keeps the accessory but does nothing; missing enabled works as before', () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  const cfg = {
+    loops: [
+      { name: 'Off', interval: 1, intervalUnit: 'minutes', enabled: false },
+      { name: 'On', interval: 1, intervalUnit: 'minutes' },
+    ],
+    guards: [{ name: 'G', delay: 1, delayUnit: 'minutes', inputs: ['W'], enabled: false }],
+  };
+  const { platform, api } = boot(cfg);
+  assert.strictEqual(api.registered.length, 3, 'all accessories stay in HomeKit');
+  const [off, on, g] = platform.loops;
+  off.onChar.setter(true);
+  mock.timers.tick(300);
+  assert.strictEqual(off.onChar.value, false, 'disabled switch goes back off');
+  assert.strictEqual(off.running, false);
+  for (let i = 0; i < 180; i++) mock.timers.tick(1000);
+  assert.strictEqual(off.sensorChar.history.filter((v) => v === 1).length, 0, 'disabled loop never pulses');
+  on.onChar.setter(true);
+  assert.strictEqual(on.running, true, 'regular loop still works');
+  g.switches.cond.setter(true);
+  g.switches['in:W'].setter(true);
+  for (let i = 0; i < 120; i++) mock.timers.tick(1000);
+  assert.strictEqual(g.sensorChar.history.filter((v) => v === 1).length, 0, 'disabled guard never fires');
+  platform.loops.forEach((l) => l.stop(false));
+  mock.timers.reset();
+});

@@ -30,6 +30,24 @@ A HomeKit switch that pulses a sensor every X minutes while it's on. When the sw
 </div>
 <!-- community-links:end -->
 
+## ⚙️ Settings screen · מסך ההגדרות
+
+**English** – The settings screen looks like iPhone Settings:
+
+1. Open **Plugins → Loop Sensor → Settings** in Homebridge UI.
+2. Pick the language at the top (🌐 **Language**). English is the default. You can choose 🇺🇸 English, 🇮🇱 עברית, 🇸🇦 العربية, 🇫🇷 Français, 🇩🇪 Deutsch, 🇪🇸 Español, 🇧🇷 Português, 🇷🇺 Русский, 🇺🇦 Українська, 🇬🇷 Ελληνικά, 🇬🇪 ქართული, 🇮🇳 हिन्दी, 🇨🇳 中文 or 🇯🇵 日本語. Only the settings screen changes.
+3. Every loop and guard has an **on/off toggle**. Off = it stays in HomeKit and your automations are kept, but it does nothing until you turn it back on.
+4. Tap the **▾** arrow to edit an item: name, mode, times, sensor type and more options.
+5. Tap **Save**, then restart Homebridge (or the plugin's child bridge).
+
+**עברית** – מסך ההגדרות נראה כמו ההגדרות באייפון:
+
+1. ב‑Homebridge UI פותחים **Plugins ← Loop Sensor ← Settings**.
+2. בוחרים שפה למעלה (🌐 **שפה**). ברירת המחדל היא אנגלית, ויש 14 שפות, כולל עברית. רק מסך ההגדרות משתנה.
+3. לכל לופ ושומר יש **מתג הפעלה/כיבוי**. כבוי = נשאר ב‑HomeKit והאוטומציות נשמרות, אבל לא עושה כלום עד שמדליקים שוב.
+4. לוחצים על החץ **▾** כדי לערוך: שם, מצב, זמנים, סוג חיישן ואפשרויות נוספות.
+5. לוחצים **Save** ועושים הפעלה מחדש ל‑Homebridge (או ל‑Child Bridge של הפלאגין).
+
 ## למה זה טוב
 אוטומציות שחוזרות על עצמן, למשל: "כל 2 דקות, אם המזגן דלוק והחלון בחדר פתוח – ההומפוד מכריז".
 
@@ -66,6 +84,7 @@ A HomeKit switch that pulses a sensor every X minutes while it's on. When the sw
 | שדה | ברירת מחדל | הסבר |
 |---|---|---|
 | `name` | – | שם הלופ (חובה) |
+| `enabled` | `true` | `false` = כבוי: נשאר ב‑HomeKit והאוטומציות נשמרות, אבל לא עושה כלום · Off: stays in HomeKit, does nothing |
 | `mode` | `loop` | `loop` = חוזר כל X זמן, `once` = ספירה לאחור, החיישן נדלק פעם אחת והמתג נכבה, `switch` = מתג דמה בלבד |
 | `switchType` | `switch` | `switch` / `outlet` / `lightbulb` |
 | `sensorType` | `contact` | `contact` / `motion` / `occupancy` / `leak` |
@@ -76,6 +95,7 @@ A HomeKit switch that pulses a sensor every X minutes while it's on. When the sw
 | `rememberState` | `true` | לשחזר את מצב המתג אחרי ריסטארט |
 | `switchName` / `sensorName` | – | שמות מותאמים |
 | `debug` | `false` | שורת לוג על כל הפעלה של החיישן |
+| `language` (ברמת הפלטפורמה) | `en` | שפת מסך ההגדרות בלבד · Settings screen language only: `en` `he` `ar` `fr` `de` `es` `pt` `ru` `uk` `el` `ka` `hi` `zh` `ja` |
 
 
 > 📢 **רוצים להתעדכן?** [עקבו אחרי ערוץ הוואטסאפ](https://whatsapp.com/channel/0029VaLzt1m77qVO7DFHaY2M) – פלאגינים חדשים ועדכונים קודם כל שם. צריכים עזרה? שאלו ב[קהילת הוואטסאפ](https://chat.whatsapp.com/CeHGsakbDbu6c12ygPSpp5), ב[קבוצת הפייסבוק](https://www.facebook.com/share/g/1DbzBW7MWB/) או ב[טלגרם](https://t.me/homekitisrael). עקבו גם ב[אינסטגרם](https://www.instagram.com/homekitisrael) וב[טיקטוק](https://www.tiktok.com/@homekitisrael).

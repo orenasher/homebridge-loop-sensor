@@ -18,6 +18,12 @@
         "items": {
           "type": "object",
           "properties": {
+            "enabled": {
+              "title": "Active",
+              "type": "boolean",
+              "default": true,
+              "description": "Off = the switch stays in HomeKit (automations are kept) but does nothing."
+            },
             "name": {
               "title": "שם (Name)",
               "type": "string",
@@ -198,6 +204,12 @@
         "items": {
           "type": "object",
           "properties": {
+            "enabled": {
+              "title": "Active",
+              "type": "boolean",
+              "default": true,
+              "description": "Off = the guard stays in HomeKit (automations are kept) but never fires."
+            },
             "name": {
               "title": "שם",
               "type": "string",
@@ -301,6 +313,28 @@
             "delay"
           ]
         }
+      },
+      "language": {
+        "title": "Settings language",
+        "type": "string",
+        "default": "en",
+        "enum": [
+          "en",
+          "he",
+          "ar",
+          "fr",
+          "de",
+          "es",
+          "pt",
+          "ru",
+          "uk",
+          "el",
+          "ka",
+          "hi",
+          "zh",
+          "ja"
+        ],
+        "description": "Language of the settings screen only. The plugin works the same in every language."
       }
     },
     "required": [
@@ -325,6 +359,7 @@
           "expandable": true,
           "expanded": true,
           "items": [
+            "loops[].enabled",
             "loops[].name",
             "loops[].mode",
             {
@@ -425,6 +460,7 @@
           "expandable": true,
           "expanded": true,
           "items": [
+            "guards[].enabled",
             "guards[].name",
             "guards[].conditionName",
             {
